@@ -8,10 +8,69 @@
     <title>HTML 5 Boilerplate</title>
   </head>
   <body>
+    <nav>
+      <ul id="navigationBar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contactForm.html">Contact Me</a></li>
+      </ul>
+    </nav>
     <section class="container">
       <h1>Hello World!</h1>
       <img src="NewPFP-Photoroom.png" alt="Picture of me" />
     </section>
+
+    <div class="contact-form-container">
+      <h2>Contact Evan Vang</h2>
+      <form id="contactForm">
+        <div class="inputArea">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Joe"  />
+        </div>
+
+        <div class="inputArea">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Joe123@gmail.com"
+            
+          />
+        </div>
+
+        <div class="inputArea">
+          <label for="phoneNumber">
+            Phone Number: (submit button hidden until valid number provided)
+          </label>
+          <input 
+            type="tel"
+            id="phoneNumber"
+            name="phoneNumber"
+            placeholder="715-123-4567"
+            required
+          />
+        </div>
+
+        <div class="inputArea">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Your Message"
+            rows="5"
+            
+          ></textarea>
+        </div>
+        <button type="submit" id="submit-button">Submit</button>
+      </form>
+    </div>
+
+    
+    <div id="projectList">
+      <input type="text" id="projectFilterInput" placeholder="Duck" />
+      <button id="projectFilterButton">Filter</button>
+      <button id="reloadProjects">Reload</button>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>

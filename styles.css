@@ -1,18 +1,87 @@
-*{
-    border: 0;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
-    background-color: bisque;
+body {
+  background-color: bisque;
+}
+
+#navigationBar {
+  display: flex;
+  list-style: none;
+  background-color: red;
+}
+
+#navigationBar > a:hover {
+  cursor: pointer;
+}
+
+#navigationBar > li > a {
+  background-color: cadetblue;
+  margin: 10px;
+  font-size: 20px;
 }
 
 img {
-    height: 500px;
+  height: 500px;
+}
+
+button:hover{
+  cursor: pointer;
 }
 
 #container {
-    height: 100vh;
+  height: 100vh;
+}
+
+/* CONTACT FORM AREA */
+
+.contact-form-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
+}
+
+.inputArea {
+  margin: 50px;
+  background-color: burlywood;
+  padding: 10px;
+}
+
+.inputArea > input {
+  margin: 10px;
+}
+
+.inputArea > textarea {
+  margin: 15px;
+  display: block;
+  padding: 10px;
+}
+
+#submit-button{
+  background-color: burlywood;
+}
+
+/* Project List area */
+
+#projectList {
+  margin: 20px;
+  background-color:cadetblue;
+  padding: 15px;
+}
+
+#projectList > div {
+  margin: 10px;
+  background-color: #fff;
+  padding: 5px;
+}
+
+#projectList > button{
+  margin: 0 10px 0 10px;
 }
