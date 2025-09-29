@@ -70,6 +70,45 @@ try {
   );
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 // This is a function for validating phone numbers.
 function validatePhoneNumber() {
   const userPhoneInput = document.querySelector('#phoneNumber');
@@ -84,7 +123,7 @@ function validatePhoneNumber() {
     Text searching
     Text replacing
     Text validation
-  */
+  *
   const phoneRegex = /^(\+\d{1,2}\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/gm;
 
   // If it is not alert the user that it is not a valid phone number.
@@ -180,3 +219,4 @@ projectReloadButton.addEventListener('click', reloadProjectList);
 
 const phoneNumberBox = document.getElementById('phoneNumber');
 phoneNumberBox.addEventListener('blur', validatePhoneNumber);
+*/
