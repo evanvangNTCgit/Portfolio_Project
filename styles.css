@@ -68,6 +68,35 @@ button:hover{
   background-color: burlywood;
 }
 
+/* Add Project Form Area */
+  
+#addProjectFormBody{
+  background-color: antiquewhite;
+}
+
+#addProjecth2 {
+  margin-left: 42.5%;
+  margin-top: 15px;
+}
+
+.technologyTag{
+  height: 50px;
+  margin: 10px;
+  width: auto;
+  padding: 10px;
+}
+
+.technologyTag:hover{
+  background-color: cadetblue;
+  cursor: pointer;
+}
+
+ #submit-buttonPA {
+  background-color: burlywood;
+  margin-left: 47%;
+  font-size: 40px;
+}
+
 /* Project List area */
 
 #projectList {

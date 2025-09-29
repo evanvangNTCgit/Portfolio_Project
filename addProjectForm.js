@@ -1,0 +1,80 @@
+let projectInput = {
+  title: '',
+  desc: '',
+  tTags: [],
+  file: 'nothing',
+};
+
+const titleInput = document.getElementById('projecttitle');
+// Adding an event listener to put it into my projectInput object for the user.
+titleInput.addEventListener('input', () => {
+  projectInput.title = titleInput.value;
+});
+
+const description = document.getElementById('message');
+// Adding an event listener to put it into my projectInput object for the user.
+description.addEventListener('input', () => {
+  projectInput.desc = description.value;
+});
+
+// Lets get all of my technlogy tags.
+let technlogyTags = document.querySelectorAll('.technologyTag');
+// For each button...
+technlogyTags.forEach((btn) => {
+  // Add an event listener.
+  btn.addEventListener('click', (e) => {
+    // Prevent it from submitting the form.
+    e.preventDefault();
+    // Put the button in a variable so I can access the style property.
+    const editThisButn = document.getElementById(btn.id);
+    // Set it to a green value if in their technology tags and chosen.
+    // Otherwise if not in their technlogy tags go back to white.
+    if (editThisButn.style.backgroundColor === 'green') {
+      editThisButn.style.backgroundColor = 'white';
+
+      try{
+      // Ok user wants to remove it... Go through every tag in the technlogy tags and match it to the tag they want to remove.
+      projectInput.tTags.forEach((tag) => {
+        if (tag === `${editThisButn.id}`) {
+          // Found the index of the tag to remove.
+          let removeHere = projectInput.tTags.indexOf(tag);
+
+          // Now splice it at the index, the one meaning just remove the one here... 2 and it will remove the next to it and so on.
+          projectInput.tTags.splice(removeHere, 1);
+        }
+      });
+    }
+    catch{
+        console.log('An error occured trying to remove desired tag. It was likely removed prematurely. Or failed to be added into the array initially.')
+    }
+    } else {
+      // Ok user wants to add it let them know by styling it green and pushing it to the technlogy tags.
+      editThisButn.style.backgroundColor = 'green';
+      projectInput.tTags.push(`${editThisButn.id}`);
+    }
+  }); 
+});
+
+const imageInput = document.getElementById('imageFile');
+// Adding an event listener to to check if the user put a valid image file.
+imageInput.addEventListener('input', () => {
+  checkFileInput(imageInput.value);
+});
+
+function checkFileInput(input) {
+  try {
+    // We check if the file submitted by the user is a PNG or JPG. Which are image file extensions.
+    if (input.includes('JPG') || input.includes('PNG')) {
+      projectInput.file = input;
+    } else {
+      // Let the user know the file is not valid.
+      window.alert('Warning: This is not a valid image file.');
+    }
+  } catch {
+    console.log('An error happened trying to check file input.');
+  }
+}
+
+function printInput() {
+  console.table(projectInput);
+}
