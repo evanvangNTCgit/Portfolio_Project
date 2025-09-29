@@ -20,7 +20,7 @@
       <form id="contactForm">
         <div class="inputArea">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Joe"  />
+          <input type="text" id="name" name="name" placeholder="Joe"/>
         </div>
 
         <div class="inputArea">
@@ -30,13 +30,12 @@
             id="email"
             name="email"
             placeholder="Joe123@gmail.com"
-            
           />
         </div>
 
         <div class="inputArea">
           <label for="phoneNumber">
-            Phone Number: (submit button hidden until valid number provided)
+            Phone Number:
           </label>
           <input 
             type="tel"
@@ -49,12 +48,13 @@
 
         <div class="inputArea">
           <label for="message">Message</label>
+          <p>200 character limit</p>
           <textarea
             id="message"
             name="message"
             placeholder="Your Message"
             rows="5"
-            
+            maxlength="200"
           ></textarea>
         </div>
         <button type="submit" id="submit-button">Submit</button>

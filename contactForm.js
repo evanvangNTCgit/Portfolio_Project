@@ -1,9 +1,5 @@
 // This is a function for validating phone numbers.
-function validatePhoneNumber() {
-  const userPhoneInput = document.querySelector('#phoneNumber');
-  // This converts it to a string for my regularexpression comparison.
-  const userPhoneComparison = userPhoneInput.value;
-
+function validatePhoneNumber(input) {
   // Regular expression used to make sure user put in a valid phone number.
   /* 
     A Regular Expression is a sequence of characters that forms a search pattern.
@@ -15,23 +11,80 @@ function validatePhoneNumber() {
   */
   const phoneRegex = /^(\+\d{1,2}\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/gm;
 
-  // If it is not alert the user that it is not a valid phone number.
-  if (!phoneRegex.test(userPhoneComparison)) {
-    // Just incase the user put in a invalid number after having it valid make it hidden.
-    document.getElementById('submit-button').style.visibility = 'hidden';
+  return phoneRegex.test(input);
+}
 
-    // Alerting the user of an invalid number.
-    window.alert(
-      'PHONE NUMBER DOES NOT WORK. Please put in a different phone number.'
-    );
-  } else {
-    document.getElementById('submit-button').style.visibility = 'visible';
-  }
+function validateEmail(input) {
+  // This is a pattern I check the email through to see if it is valid.
+  const emailregEx =
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+
+  return emailregEx.test(input);
+}
+
+// Checking if the name passes my name regular expression.
+function validateName(input) {
+  const nameregEx = /^[a-z ,.'-]+$/i;
+
+  return nameregEx.test(input);
 }
 
 window.onload = () => {
-  document.getElementById('submit-button').style.visibility = 'hidden';
+  // Filler
 };
 
 const phoneNumberBox = document.getElementById('phoneNumber');
-phoneNumberBox.addEventListener('blur', validatePhoneNumber);
+const emailBox = document.getElementById('email');
+const nameBox = document.getElementById('name');
+
+// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
+phoneNumberBox.addEventListener('input', () => {
+  if (!validatePhoneNumber(phoneNumberBox.value)) {
+    phoneNumberBox.style.backgroundColor = 'red';
+  } else {
+    phoneNumberBox.style.backgroundColor = 'aquamarine';
+  }
+});
+
+// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
+emailBox.addEventListener('input', () => {
+  if (!validateEmail(emailBox.value)) {
+    emailBox.style.backgroundColor = 'red';
+  } else {
+    emailBox.style.backgroundColor = 'aquamarine';
+  }
+});
+
+// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
+nameBox.addEventListener('input', () => {
+  if (!validateName(nameBox.value)) {
+    nameBox.style.backgroundColor = 'red';
+  } else {
+    nameBox.style.backgroundColor = 'aquamarine';
+  }
+})
+
+const submitBtn = document.getElementById('submit-button');
+submitBtn.addEventListener('click', (event) => {
+
+  event.preventDefault();
+
+  // Let user know if email is not valid.
+  if (!validateEmail(emailBox.value)) {
+    window.alert('Email is not valid!');
+    return;
+  }
+  // Let user know if phonenumber is not valid.
+  if (!validatePhoneNumber(phoneNumberBox.value)) {
+    window.alert('Phone number is not valid!');
+    return;
+  }
+  // Let user know name is not valid.
+  if (!validateName(nameBox.value)) {
+    window.alert('Name is not valid!');
+    return;
+  }
+
+  const form = document.getElementById('contactForm');
+  form.submit();
+});
