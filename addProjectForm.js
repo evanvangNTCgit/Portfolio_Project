@@ -48,9 +48,14 @@ technlogyTags.forEach((btn) => {
         console.log('An error occured trying to remove desired tag. It was likely removed prematurely. Or failed to be added into the array initially.')
     }
     } else {
+      try {
       // Ok user wants to add it let them know by styling it green and pushing it to the technlogy tags.
       editThisButn.style.backgroundColor = 'green';
       projectInput.tTags.push(`${editThisButn.id}`);
+      }
+      catch{
+        console.log('Failed to push tag to project input. Likely failed to initialize the technlogy tag property.');
+      }
     }
   }); 
 });
@@ -66,14 +71,55 @@ function checkFileInput(input) {
     // We check if the file submitted by the user is a PNG or JPG. Which are image file extensions.
     if (input.includes('JPG') || input.includes('PNG')) {
       projectInput.file = input;
+      return true;
     } else {
       // Let the user know the file is not valid.
       window.alert('Warning: This is not a valid image file.');
+      return false;
     }
   } catch {
     console.log('An error happened trying to check file input.');
   }
 }
+
+const submitButon = document.getElementById('submit-buttonPA');
+submitButon.addEventListener('click', (e) => {
+  // Prevent my form from submitting before checking inputs.
+  e.preventDefault();
+
+  // Check if the file is valid...
+  if(!checkFileInput(imageInput.value)){
+    window.alert('Please put in a proper file.')
+
+    // Ok stop this function something didnt pass...
+    return;
+  }
+  // Check if the user put in a technlogy tag...
+  else if (projectInput.tTags <= 0){
+    window.alert('Please choose one or more technlogy tag(s).');
+
+    // Ok stop this function something didnt pass...
+    return;
+  } 
+  // Check if the user put in a description.
+  else if (projectInput.desc.length <= 0){
+    window.alert('Please put in a description.');
+
+    // Ok stop this function something didnt pass...
+    return;
+  }
+  // Check if the user put in a title.
+  else if (projectInput.title.length <= 0){
+    window.alert('Please put in a valid title.');
+
+    // Ok stop this function something didnt pass...
+    return;
+  }
+
+  // Ok it passed everything lets submit this form.
+  const form = document.getElementById('projectForm');
+  form.submit();
+})
 
 function printInput() {
   console.table(projectInput);
