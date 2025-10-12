@@ -21,6 +21,8 @@ description.addEventListener('input', () => {
 let technlogyTags = document.querySelectorAll('.technologyTag');
 // For each button...
 technlogyTags.forEach((btn) => {
+  // Sprint B1: Adding a try catch here to log the errors thrown if an error were to occur.
+  try {
   // Add an event listener.
   btn.addEventListener('click', (e) => {
     // Prevent it from submitting the form.
@@ -44,8 +46,9 @@ technlogyTags.forEach((btn) => {
         }
       });
     }
+    // Spring B1: Catching an error if an error happens after trying to remove a tag.
     catch{
-        console.log('An error occured trying to remove desired tag. It was likely removed prematurely. Or failed to be added into the array initially.')
+        throw new Error('An error occured trying to remove desired tag. It was likely removed prematurely. Or failed to be added into the array initially.');
     }
     } else {
       try {
@@ -53,11 +56,16 @@ technlogyTags.forEach((btn) => {
       editThisButn.style.backgroundColor = 'green';
       projectInput.tTags.push(`${editThisButn.id}`);
       }
+      // Sprint B1: Throwing an error if the push to technlogyTags array fails.
       catch{
-        console.log('Failed to push tag to project input. Likely failed to initialize the technlogy tag property.');
+        throw new Error('Failed to push tag to project input. Likely failed to initialize the technlogy tag property.');
       }
     }
   }); 
+}
+catch (e){
+  console.log(`Error happened trying to add event listeners to the technlogy tags: ${e.message}`);
+}
 });
 
 const imageInput = document.getElementById('imageFile');
@@ -84,6 +92,8 @@ function checkFileInput(input) {
 
 const submitButon = document.getElementById('submit-buttonPA');
 submitButon.addEventListener('click', (e) => {
+  // Sprint b1: Adding a try catch to log errors that happen when submitting form.
+  try {
   // Prevent my form from submitting before checking inputs.
   e.preventDefault();
 
@@ -118,7 +128,16 @@ submitButon.addEventListener('click', (e) => {
 
   // Ok it passed everything lets submit this form.
   const form = document.getElementById('projectForm');
+  if(!form){
+    // Okay lets just reload it if the form could not be found.
+      location.reload();
+  } else {
   form.submit();
+  }
+}
+catch (e){
+  console.log(`Error happened trying to submit form: ${e.message}`);
+}
 })
 
 function printInput() {

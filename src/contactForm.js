@@ -33,9 +33,19 @@ window.onload = () => {
   // Filler
 };
 
+// Sprint B1: Logging to console if these elements cannot be found.
 const phoneNumberBox = document.getElementById('phoneNumber');
+if (!phoneNumberBox) {
+  console.log('Could not find phone number input box');
+}
 const emailBox = document.getElementById('email');
+if (!emailBox) {
+  console.log('Could not find email input box');
+}
 const nameBox = document.getElementById('name');
+if (!nameBox) {
+  console.log('Could not find name input box');
+}
 
 // This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
 phoneNumberBox.addEventListener('input', () => {
@@ -62,29 +72,37 @@ nameBox.addEventListener('input', () => {
   } else {
     nameBox.style.backgroundColor = 'aquamarine';
   }
-})
+});
 
 const submitBtn = document.getElementById('submit-button');
 submitBtn.addEventListener('click', (event) => {
+  try {
+    event.preventDefault();
 
-  event.preventDefault();
+    // Let user know if email is not valid.
+    if (!validateEmail(emailBox.value)) {
+      window.alert('Email is not valid!');
+      return;
+    }
+    // Let user know if phonenumber is not valid.
+    if (!validatePhoneNumber(phoneNumberBox.value)) {
+      window.alert('Phone number is not valid!');
+      return;
+    }
+    // Let user know name is not valid.
+    if (!validateName(nameBox.value)) {
+      window.alert('Name is not valid!');
+      return;
+    }
 
-  // Let user know if email is not valid.
-  if (!validateEmail(emailBox.value)) {
-    window.alert('Email is not valid!');
-    return;
+    // Sprint B1: Leaving an error message if form could not be found.
+    const form = document.getElementById('contactForm');
+    if (!form) {
+      throw new Error('Could not find the form element for submission');
+    } else {
+      form.submit();
+    }
+  } catch (e) {
+    console.log(`Error happend trying to submit form: ${e.message}`);
   }
-  // Let user know if phonenumber is not valid.
-  if (!validatePhoneNumber(phoneNumberBox.value)) {
-    window.alert('Phone number is not valid!');
-    return;
-  }
-  // Let user know name is not valid.
-  if (!validateName(nameBox.value)) {
-    window.alert('Name is not valid!');
-    return;
-  }
-
-  const form = document.getElementById('contactForm');
-  form.submit();
 });
