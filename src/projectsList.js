@@ -29,10 +29,9 @@ try {
   );
 }
 
-window.onload = () => {
-  // populating my projects list.
+document.addEventListener('DOMContentLoaded', () => {
   populateProjectList();
-};
+});
 
 function populateProjectList() {
   // Sprint B1: Adding a try catch here. And making custom messages for potential errors.
