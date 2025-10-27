@@ -1,26 +1,22 @@
-let projects = [
-  {
-    id: 1,
-    title: 'Zoo 6.5B',
-    description:
-      'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
-    technologiesUsed: 'C#',
-  },
-  {
-    id: 2,
-    title: 'Lego Manufacturer Database',
-    description:
-      'A SQL Database that has individual sets, manufacturers, themes, and employees',
-    technologiesUsed: 'SQL',
-  },
-  {
-    id: 3,
-    title: 'Duck',
-    description:
-      'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
-    technologiesUsed: 'C#',
-  },
-];
+// Sprint B2 Part 3:
+// Creating a project class for my portfolio items.
+// I have a private field for the ID.
+const projectClass = class {
+  #id;
+  constructor(id, title, description, technologiesUsed) {
+    this.#id = id;
+    this.title = title;
+    this.description = description;
+    this.technologiesUsed = technologiesUsed;
+  }
+
+  get getProjectID() {
+    return this.#id;
+  }
+};
+
+let projects = [];
+
 try {
   console.table(projects);
 } catch {
@@ -30,6 +26,29 @@ try {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  let project1 = new projectClass(
+    1,
+    'Zoo 6.5B',
+    'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
+    'C#'
+  );
+  let project2 = new projectClass(
+    2,
+    'Lego Manufacturer Database',
+    'A SQL Database that has individual sets, manufacturers, themes, and employees',
+    'SQL'
+  );
+  let project3 = new projectClass(
+    3,
+    'Duck',
+    'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
+    'C#'
+  );
+
+  projects.push(project1);
+  projects.push(project2);
+  projects.push(project3);
+
   populateProjectList();
 });
 
@@ -85,41 +104,46 @@ function populateProjectList() {
     if (!projects) {
       // Again I can throw an error here to show in the console... Or just replace it here.
       // throw new Error('Projects array failed to inialize to populate the project list.');
-      projects = [
-        {
-          id: 1,
-          title: 'Zoo 6.5B',
-          description:
-            'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
-          technologiesUsed: 'C#',
-        },
-        {
-          id: 2,
-          title: 'Lego Manufacturer Database',
-          description:
-            'A SQL Database that has individual sets, manufacturers, themes, and employees',
-          technologiesUsed: 'SQL',
-        },
-        {
-          id: 3,
-          title: 'Duck',
-          description:
-            'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
-          technologiesUsed: 'C#',
-        },
-      ];
+      let project1 = new projectClass(
+        1,
+        'Zoo 6.5B',
+        'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
+        'C#'
+      );
+      let project2 = new projectClass(
+        2,
+        'Lego Manufacturer Database',
+        'A SQL Database that has individual sets, manufacturers, themes, and employees',
+        'SQL'
+      );
+      let project3 = new projectClass(
+        3,
+        'Duck',
+        'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
+        'C#'
+      );
+
+      projects.push(project1);
+      projects.push(project2);
+      projects.push(project3);
     }
 
     projects.forEach((p) => {
       let div = document.createElement('div');
       let para = document.createElement('p');
 
+      // Sprint B2 Part 3:
+      // Using array desturing to hlpe populate my projects list.
+      const {title, description} = p
+
       try {
+        // const {firstName, lastName, age, job="unemployed"} = person2;
+
         div.append(para);
         // This class name is needed incase I need to access it later for a style or maybe a removal.
         div.className = 'projectListItem';
         div.id = `${p.title}`;
-        para.textContent = `ID: ${p.id} Title: ${p.title} | Desc: ${p.description}`;
+        para.textContent = `ID: ${p.getProjectID} Title: ${title} | Desc: ${description}`;
         projectDiv.append(div);
       } catch (e) {
         // If something goes wrong in appending my divs to the projectsDiv lets leave a friendly message for debugging.
@@ -166,48 +190,28 @@ function filterProject() {
     const projectTitleCheck = projectFilterText.value;
     if (!projectTitleCheck) {
       throw new Error('Project filter value was not found.');
+    } else {
+      // Sprint B2 Part 1
+      // Sanitizing input.
+      // console.log('SANITIZED PROJECT FILTER TEXT');
+      projectFilterText.value = sanitize(projectFilterText)
     }
 
     // This is an array that will get logged to the console.
     let projectTitlesThatMatch = new Array();
 
-    //Sprint B1: Making sure projects exists.
-    if (!projects) {
-      // Again I can throw an error here to show in the console... Or just replace it here.
-      // throw new Error('Projects array failed to inialize to populate the project list.');
-      projects = [
-        {
-          id: 1,
-          title: 'Zoo 6.5B',
-          description:
-            'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
-          technologiesUsed: 'C#',
-        },
-        {
-          id: 2,
-          title: 'Lego Manufacturer Database',
-          description:
-            'A SQL Database that has individual sets, manufacturers, themes, and employees',
-          technologiesUsed: 'SQL',
-        },
-        {
-          id: 3,
-          title: 'Duck',
-          description:
-            'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
-          technologiesUsed: 'C#',
-        },
-      ];
-    }
-
     // Try to go in the projects array.
     try {
       projects.forEach((p) => {
         // Go through each of the projects and see if the title matches what the user put in... If if did push it to my array. else remove it form the website projects container.
-        if (p.title === projectTitleCheck) {
+
+        //Sprint B2 part 3
+        // Using Array destructuring to get the title of a project
+        const {title} = p
+        if (title === projectTitleCheck) {
           projectTitlesThatMatch.push(p);
         } else {
-          const projectToRemove = p.title;
+          const projectToRemove = title;
           document.getElementById(projectToRemove).remove();
         }
       });
