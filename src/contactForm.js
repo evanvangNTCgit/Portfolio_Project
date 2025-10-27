@@ -88,6 +88,7 @@ submitBtn.addEventListener('click', (event) => {
       return;
     }
     else{
+      // console.log('Sanitized email');
       emailBox.value = sanitize(emailBox.value);
     }
     // Let user know if phonenumber is not valid.
@@ -95,6 +96,7 @@ submitBtn.addEventListener('click', (event) => {
       window.alert('Phone number is not valid!');
       return;
     } else {
+      // console.log('Sanitized phone number');
       phoneNumberBox.value = sanitize(phoneNumberBox.value);
     }
     // Let user know name is not valid.
@@ -102,9 +104,13 @@ submitBtn.addEventListener('click', (event) => {
       window.alert('Name is not valid!');
       return;
     } else {
+      // console.log('Sanitized namebox');
       nameBox.value = sanitize(nameBox.value);
     }
+    if(messageBox.value){
+       console.log('Sanitized messagebox');
       messageBox.value = sanitize(messageBox.value);
+    }
 
     const form = document.getElementById('contactForm');
     if (!form) {
