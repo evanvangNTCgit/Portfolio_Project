@@ -1,3 +1,49 @@
+/**
+ * Sprint B2 Part 2:
+ * Okay I can use a closure to make sure that can store users current token in the session along with the input
+ * I must protect this with the closure so that nothing else can tamper with users current token
+ * And compare it with the session token
+ */
+function userTokenInput() {
+  // This will store users current token..
+  // When submitting it will be compared to the value stored here.
+  // If it does not match the user is not the same user that started this form and is denied submission.
+  let currentToken;
+
+  // This will set the token currently on the page here.
+  function setCurrentToken() {
+    currentToken = sessionStorage.getItem('csrfToken');
+  }
+
+  // This will change the current token value.
+  // I need this because when user submits they get a new token thus will not match with the one previously set on DomContentLoaded.
+  function changeCurrentToken(value) {
+    currentToken = value;
+  }
+
+  function getTokenComparison() {
+    return currentToken;
+  }
+
+  return { setCurrentToken, changeCurrentToken, getTokenComparison };
+}
+
+// This is what will store users current token.
+const userTokenCurrently = userTokenInput();
+
+// So right when the content is loaded get the current value (if there is one) of the user.
+document.addEventListener('DOMContentLoaded', () => {
+  // Okay get the current token if there is one or generate it on page load.
+  if (sessionStorage.getItem('csrfToken') !== null) {
+    userTokenCurrently.setCurrentToken(generateCSRFToken());
+    sessionStorage.setItem('Date of last Token', Date.now());
+  } else {
+    userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
+  }
+  // sessionStorage.setItem('csrfToken', 123); Failed token check
+  console.table(sessionStorage);
+});
+
 // This is a function for validating phone numbers.
 function validatePhoneNumber(input) {
   // Regular expression used to make sure user put in a valid phone number.
@@ -28,10 +74,6 @@ function validateName(input) {
 
   return nameregEx.test(input);
 }
-
-window.onload = () => {
-  // Filler
-};
 
 // Sprint B1: Logging to console if these elements cannot be found.
 const phoneNumberBox = document.getElementById('phoneNumber');
@@ -80,14 +122,13 @@ submitBtn.addEventListener('click', (event) => {
   try {
     event.preventDefault();
 
-    // Sprint B2: 
+    // Sprint B2:
     // Sanitizing User input.
     // Let user know if email is not valid.
     if (!validateEmail(emailBox.value)) {
       window.alert('Email is not valid!');
       return;
-    }
-    else{
+    } else {
       // console.log('Sanitized email');
       emailBox.value = sanitize(emailBox.value);
     }
@@ -107,8 +148,8 @@ submitBtn.addEventListener('click', (event) => {
       // console.log('Sanitized namebox');
       nameBox.value = sanitize(nameBox.value);
     }
-    if(messageBox.value){
-       console.log('Sanitized messagebox');
+    if (messageBox.value) {
+      console.log('Sanitized messagebox');
       messageBox.value = sanitize(messageBox.value);
     }
 
@@ -116,31 +157,32 @@ submitBtn.addEventListener('click', (event) => {
     if (!form) {
       throw new Error('Could not find the form element for submission');
     } else {
+      // Sprint B2:
+      // Generating a token when user submits
+      // As well as checking for a user cool down of five minutes
+      if (
+        !tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[0]
+      ) {
+        // Okay so it have been less than five minutes do not make a new token for the user.
+        console.log('Please wait five minutes');
+      } else {
+        const token = generateCSRFToken();
+        sessionStorage.setItem('csrfToken', token);
+        // Alright lets also set the closure to this token since current user got a new one as well.
+        userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
+        sessionStorage.setItem('Date of last Token', Date.now());
+      }
 
-          // Sprint B2:
-    // Generating a token when user submits
-    // As well as checking for a user cool down of five minutes
-    if (!sessionStorage.getItem('Date of last Token')) {
-      // The user does not have a token made yet from form submission.
-      // Just keep going.
-    } else if (!tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[0]) {
-      // Okay so it have been less than five minutes do not turn in form and notify user.
-      const submitBtn = document.getElementById('submit-button');
-
-      submitBtn.textContent = `Please wait ${
-        tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[1]
-      } minutes`;
-
-      console.log('Please wait five minutes');
-      return;
-    }
-
-    const token = generateCSRFToken();
-    sessionStorage.setItem('csrfToken', token);
-    sessionStorage.setItem('Date of last Token', Date.now());
-
-
-      form.submit();
+      // Sprint B2 Part 2:
+      // Here we check if my private field collected at user login is the same as the one currently on page.
+      if (
+        sessionStorage.getItem('csrfToken') ===
+        userTokenCurrently.getTokenComparison()
+      ) {
+        form.submit();
+      } else {
+        window.alert('LOG BACK ON TO YOUR ACCOUNT.');
+      }
     }
   } catch (e) {
     console.log(`Error happend trying to submit form: ${e.message}`);

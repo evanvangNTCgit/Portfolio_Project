@@ -15,15 +15,73 @@ const projectClass = class {
   }
 };
 
-let projects = [];
+// TODO: MAKE NOT MUTABLE.
+// let projects = [];
 
-try {
-  console.table(projects);
-} catch {
-  console.log(
-    'An error occured trying to log the project table to the console.'
-  );
+// Okay Sprint B2 Part 2:
+// Now I will use closure here to make sure that a private field of projects is stored.
+// This should ensure that I can see when debugging later where code is pushing projects into an array
+function projectHandling (){
+/**
+ * I plan on having a private array here
+ * Then some methods that can do stuff with this private field 
+ */
+  let projectList = new Array(0);
+
+  /**
+   * This will push an object into the project list array
+   * And again will let me see where in the code someone accesses this function to push a project
+   * This can help when someone else or maybe me cannot accedentally push something into this array thinking it was something else.
+   * @param {*} proj this is the project getting pushed into the array.
+   */
+  function addProject(proj){
+    projectList.push(proj);
+  }
+
+  /**
+   * REMEMBER THE ID IS ONLY GIVEN A GETTER thus once its in and validated NO ONE CAN TOUCH IT
+   * the pro being that it will make to where it will not remove a project with a duplicate ID
+   * @param {*} Id this is the ID of the project we want to remove 
+   */
+  function removeProject(Id){
+    /**
+     * Okay go through each project in the array
+     * If the ID checks matches input get the index of that project
+     * And splice it at that index.
+     */
+    projectList.forEach((p) => {
+      if(p.getProjectID === Id){
+        let Index = projectList.indexOf(p);
+        if(Index > -1){
+          projectList.splice(Index, 1);
+        }
+      }
+    })
+  }
+
+  /**
+   * Just a simple function to 
+   * console.table the array.
+   */
+  function printOutArray(){
+    console.table(projectList);
+  }
+
+  /**
+   * This is so you can get the array when populating the page.
+   * @returns The array of project
+   */
+  function getArray(){
+    return projectList;
+  }
+
+  return {addProject, removeProject, printOutArray, getArray};
+
 }
+
+// This is where closures and encapsulation shall be utilized so that I can protect the projects array 
+// From being accessed anywhere.
+const projectListArray = projectHandling();
 
 document.addEventListener('DOMContentLoaded', () => {
   let project1 = new projectClass(
@@ -45,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'C#'
   );
 
-  projects.push(project1);
-  projects.push(project2);
-  projects.push(project3);
+  projectListArray.addProject(project1);
+  projectListArray.addProject(project2);
+  projectListArray.addProject(project3);
 
   populateProjectList();
 });
@@ -100,8 +158,7 @@ function populateProjectList() {
     // So for every project in my list give it a div and p elements.
     // The p elements will contain the info needed for the user like its id, title, and descreption.
 
-    //Sprint B1: Making sure projects exists.
-    if (!projects) {
+    if (!projectListArray) {
       // Again I can throw an error here to show in the console... Or just replace it here.
       // throw new Error('Projects array failed to inialize to populate the project list.');
       let project1 = new projectClass(
@@ -123,12 +180,14 @@ function populateProjectList() {
         'C#'
       );
 
-      projects.push(project1);
-      projects.push(project2);
-      projects.push(project3);
+  projectListArray.addProject(project1);
+  projectListArray.addProject(project2);
+  projectListArray.addProject(project3);
     }
 
-    projects.forEach((p) => {
+    let iterateThisArray = projectListArray.getArray();
+
+    iterateThisArray.forEach((p) => {
       let div = document.createElement('div');
       let para = document.createElement('p');
 
@@ -197,12 +256,15 @@ function filterProject() {
       projectFilterText.value = sanitize(projectFilterText)
     }
 
+    // Just setting the search text back to empty after filter.
+    projectFilterText.value = "";
+
     // This is an array that will get logged to the console.
     let projectTitlesThatMatch = new Array();
 
     // Try to go in the projects array.
     try {
-      projects.forEach((p) => {
+      projectListArray.getArray().forEach((p) => {
         // Go through each of the projects and see if the title matches what the user put in... If if did push it to my array. else remove it form the website projects container.
 
         //Sprint B2 part 3
@@ -248,14 +310,7 @@ projectReloadButton.addEventListener('click', reloadProjectList);
 // Protection from XSS and input sanitizaton
 function sanitize(string) {
   try {
-    // Check if a string is passed in...
-    let isItAString = typeof string;
-    if (isItAString !== 'string') {
-      // Okay its not throw an error.
-      throw new Error(
-        'Parameter passed into sanitize method was not a string.'
-      );
-    }
+    string = String(string);
 
     let sqlKeyWords = ['1=1', '1 = 1', 'SELECT', 'FROM', 'WHERE'];
     sqlKeyWords.forEach((i) => {
