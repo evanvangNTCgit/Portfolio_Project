@@ -106,8 +106,6 @@ try {
 
 
 
-
-
 /*
 // This is a function for validating phone numbers.
 function validatePhoneNumber() {
