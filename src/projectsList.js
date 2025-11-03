@@ -1,4 +1,5 @@
-// Sprint B2 Part 3:
+import { sanitize } from "./sanitize.js";
+
 // Creating a project class for my portfolio items.
 // I have a private field for the ID.
 const projectClass = class {
@@ -15,17 +16,13 @@ const projectClass = class {
   }
 };
 
-// TODO: MAKE NOT MUTABLE.
-// let projects = [];
-
-// Okay Sprint B2 Part 2:
 // Now I will use closure here to make sure that a private field of projects is stored.
 // This should ensure that I can see when debugging later where code is pushing projects into an array
-function projectHandling (){
-/**
- * I plan on having a private array here
- * Then some methods that can do stuff with this private field 
- */
+const projectHandling = function () {
+  /**
+   * I plan on having a private array here
+   * Then some methods that can do stuff with this private field
+   */
   let projectList = new Array(0);
 
   /**
@@ -34,36 +31,32 @@ function projectHandling (){
    * This can help when someone else or maybe me cannot accedentally push something into this array thinking it was something else.
    * @param {*} proj this is the project getting pushed into the array.
    */
-  function addProject(proj){
+  function addProject(proj) {
     projectList.push(proj);
   }
 
   /**
    * REMEMBER THE ID IS ONLY GIVEN A GETTER thus once its in and validated NO ONE CAN TOUCH IT
    * the pro being that it will make to where it will not remove a project with a duplicate ID
-   * @param {*} Id this is the ID of the project we want to remove 
+   * @param {*} Id this is the ID of the project we want to remove
    */
-  function removeProject(Id){
+  function removeProject(Id) {
     /**
      * Okay go through each project in the array
      * If the ID checks matches input get the index of that project
      * And splice it at that index.
      */
     projectList.forEach((p) => {
-      if(p.getProjectID === Id){
+      if (p.getProjectID === Id) {
         let Index = projectList.indexOf(p);
-        if(Index > -1){
+        if (Index > -1) {
           projectList.splice(Index, 1);
         }
       }
-    })
+    });
   }
 
-  /**
-   * Just a simple function to 
-   * console.table the array.
-   */
-  function printOutArray(){
+  function printOutArray() {
     console.table(projectList);
   }
 
@@ -71,19 +64,19 @@ function projectHandling (){
    * This is so you can get the array when populating the page.
    * @returns The array of project
    */
-  function getArray(){
+  function getArray() {
     return projectList;
   }
 
-  return {addProject, removeProject, printOutArray, getArray};
+  return { addProject, removeProject, printOutArray, getArray };
+};
 
-}
-
-// This is where closures and encapsulation shall be utilized so that I can protect the projects array 
+// This is where closures and encapsulation shall be utilized so that I can protect the projects array
 // From being accessed anywhere.
 const projectListArray = projectHandling();
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Populating projects
   let project1 = new projectClass(
     1,
     'Zoo 6.5B',
@@ -180,9 +173,9 @@ function populateProjectList() {
         'C#'
       );
 
-  projectListArray.addProject(project1);
-  projectListArray.addProject(project2);
-  projectListArray.addProject(project3);
+      projectListArray.addProject(project1);
+      projectListArray.addProject(project2);
+      projectListArray.addProject(project3);
     }
 
     let iterateThisArray = projectListArray.getArray();
@@ -193,7 +186,7 @@ function populateProjectList() {
 
       // Sprint B2 Part 3:
       // Using array desturing to hlpe populate my projects list.
-      const {title, description} = p
+      const { title, description } = p;
 
       try {
         // const {firstName, lastName, age, job="unemployed"} = person2;
@@ -253,11 +246,11 @@ function filterProject() {
       // Sprint B2 Part 1
       // Sanitizing input.
       // console.log('SANITIZED PROJECT FILTER TEXT');
-      projectFilterText.value = sanitize(projectFilterText)
+      projectFilterText.value = sanitize(projectFilterText);
     }
 
     // Just setting the search text back to empty after filter.
-    projectFilterText.value = "";
+    projectFilterText.value = '';
 
     // This is an array that will get logged to the console.
     let projectTitlesThatMatch = new Array();
@@ -269,7 +262,7 @@ function filterProject() {
 
         //Sprint B2 part 3
         // Using Array destructuring to get the title of a project
-        const {title} = p
+        const { title } = p;
         if (title === projectTitleCheck) {
           projectTitlesThatMatch.push(p);
         } else {
@@ -305,36 +298,3 @@ projectFilterButton.addEventListener('click', filterProject);
 
 const projectReloadButton = document.getElementById('reloadProjects');
 projectReloadButton.addEventListener('click', reloadProjectList);
-
-// Sprint B2: Portfolio Project Part 2:
-// Protection from XSS and input sanitizaton
-function sanitize(string) {
-  try {
-    string = String(string);
-
-    let sqlKeyWords = ['1=1', '1 = 1', 'SELECT', 'FROM', 'WHERE'];
-    sqlKeyWords.forEach((i) => {
-      if (string.includes(i)) {
-        string = string.replace(i, 'BLANK');
-        console.log('SUSPICIOUS ACTIVITY USER TRIED TO ACCESS SQL DATABASE', i);
-      }
-    });
-
-    // Here are the special characters of such we want to change.
-    const map = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#x27;',
-      '/': '&#x2F;',
-    };
-
-    // If a string contains any of them replace it with what we put in the map.
-    // If it sees a < and > replace them with &lt, & gt.
-    const reg = /[&<>"'/]/gi;
-    return string.replace(reg, (match) => map[match]);
-  } catch (e) {
-    console.log(e);
-  }
-}

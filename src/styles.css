@@ -1,3 +1,7 @@
+/*
+Sprint B3: CSS overhaul
+*/
+
 * {
   border: 0;
   margin: 0;
@@ -6,13 +10,14 @@
 }
 
 body {
-  background-color: bisque;
+  background-color: #afa060;
 }
 
 #navigationBar {
+  padding: 10px;
   display: flex;
   list-style: none;
-  background-color: red;
+  background-color: #505168;
 }
 
 #navigationBar > a:hover {
@@ -20,16 +25,17 @@ body {
 }
 
 #navigationBar > li > a {
-  background-color: cadetblue;
+  background-color: #f6ae2d;
   margin: 10px;
   font-size: 20px;
+  text-decoration: none;
 }
 
 img {
   height: 500px;
 }
 
-button:hover{
+button:hover {
   cursor: pointer;
 }
 
@@ -37,10 +43,20 @@ button:hover{
   height: 100vh;
 }
 
+.indexContainer{
+  justify-self: center;
+}
+
+.indexContainer > h1 {
+  justify-self: center;
+}
+
 /* CONTACT FORM AREA */
 
 .contact-form-container {
-  background-color: #fff;
+  margin: 20px;
+  justify-self: center;
+  background-color: #e56b6f;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -50,8 +66,9 @@ button:hover{
 
 .inputArea {
   margin: 50px;
-  background-color: burlywood;
+  background-color: #505168;
   padding: 10px;
+  color: white;
 }
 
 .inputArea > input {
@@ -64,36 +81,36 @@ button:hover{
   padding: 10px;
 }
 
-#submit-button{
-  background-color: burlywood;
+#submit-button {
+  font-size: 40px;
 }
 
 /* Add Project Form Area */
-  
-#addProjectFormBody{
-  background-color: antiquewhite;
+
+.project-form-container {
+  margin: 20px;
+  justify-self: center;
+  background-color: #e56b6f;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  width: 100%;
 }
 
-#addProjecth2 {
-  margin-left: 42.5%;
-  margin-top: 15px;
-}
-
-.technologyTag{
+.technologyTag {
   height: 50px;
   margin: 10px;
   width: auto;
   padding: 10px;
 }
 
-.technologyTag:hover{
-  background-color: cadetblue;
+.technologyTag:hover {
+  background-color: #E56B6F;
   cursor: pointer;
 }
 
- #submit-buttonPA {
-  background-color: burlywood;
-  margin-left: 47%;
+#submit-buttonPA {
   font-size: 40px;
 }
 
@@ -101,7 +118,7 @@ button:hover{
 
 #projectList {
   margin: 20px;
-  background-color:cadetblue;
+  background-color: cadetblue;
   padding: 15px;
 }
 
@@ -111,6 +128,6 @@ button:hover{
   padding: 5px;
 }
 
-#projectList > button{
+#projectList > button {
   margin: 0 10px 0 10px;
 }

@@ -1,3 +1,6 @@
+import { sanitize } from "./sanitize.js";
+import { generateCSRFToken } from "./generateCSRFToken.js";
+
 /**
  * Sprint B2 Part 2:
  * Okay I can use a closure to make sure that can store users current token in the session along with the input
@@ -220,77 +223,6 @@ submitButon.addEventListener('click', (e) => {
     console.log(`Error happened trying to submit form: ${e.message}`);
   }
 });
-
-// Sprint B2: Portfolio Project Part 2:
-// Protection from XSS and input sanitizaton
-function sanitize(string) {
-  try {
-    // Check if a string is passed in...
-    let isItAString = typeof string;
-    if (isItAString !== 'string') {
-      // Okay its not throw an error.
-      throw new Error(
-        'Parameter passed into sanitize method was not a string.'
-      );
-    }
-
-    let sqlKeyWords = ['1=1', '1 = 1', 'SELECT', 'FROM', 'WHERE'];
-    sqlKeyWords.forEach((i) => {
-      if (string.includes(i)) {
-        string = string.replace(i, 'BLANK');
-        console.log('SUSPICIOUS ACTIVITY USER TRIED TO ACCESS SQL DATABASE', i);
-      }
-    });
-
-    // Here are the special characters of such we want to change.
-    const map = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#x27;',
-      '/': '&#x2F;',
-    };
-
-    // If a string contains any of them replace it with what we put in the map.
-    // If it sees a < and > replace them with &lt, & gt.
-    const reg = /[&<>"'/]/gi;
-    return string.replace(reg, (match) => map[match]);
-  } catch (e) {
-    console.log(e);
-  }
-}
-
-// Sprint B2: Portfolio Project Part 2:
-// CSRF token generator
-function generateCSRFToken() {
-  try {
-    // Create an array to hold 32 random bytes
-    // 1 byte = 8 bits
-    // 8 times 32 = 256 bits
-    const array = new Uint8Array(32);
-    // Fill the array with cryptographically secure random values
-    window.crypto.getRandomValues(array);
-    // Convert the array to a hexadecimal string
-
-    let tokenValue = Array.from(array, (b) =>
-      b.toString(16).padStart(2, '0')
-    ).join('');
-    // Validating for if any tokens are duplicated
-    for (let i = 0; i < sessionStorage.length; i++) {
-      if (sessionStorage[i] === tokenValue) {
-        // Lets try again to generate a different token.
-        generateCSRFToken();
-      }
-    }
-
-    return tokenValue;
-  } catch (e) {
-    console.log(
-      `An error happened trying to generate a CSRF token method likely may not be supported in browser ${e.message}`
-    );
-  }
-}
 
 // SPrint B2 Part 2:
 // Adding rate limiting.
