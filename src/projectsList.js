@@ -1,4 +1,5 @@
 import { sanitize } from "./sanitize.js";
+// Sprint B3 Part 3 My imports and exports
 
 // Creating a project class for my portfolio items.
 // I have a private field for the ID.
@@ -19,7 +20,7 @@ const projectClass = class {
 // Now I will use closure here to make sure that a private field of projects is stored.
 // This should ensure that I can see when debugging later where code is pushing projects into an array
 const projectHandling = function () {
-  // Sprint B3 Part 1:
+// Sprint B3 Part 1:
 // using arrays to store objects for my projects.
 
   /**
@@ -35,7 +36,12 @@ const projectHandling = function () {
    * @param {*} proj this is the project getting pushed into the array.
    */
   function addProject(proj) {
+    try {
     projectList.push(proj);
+    }
+    catch (e){
+      console.log('Error happened in trying to push a project' + e.message);
+    }
   }
 
   /**
@@ -49,6 +55,7 @@ const projectHandling = function () {
      * If the ID checks matches input get the index of that project
      * And splice it at that index.
      */
+    try {
     projectList.forEach((p) => {
       if (p.getProjectID === Id) {
         let Index = projectList.indexOf(p);
@@ -57,6 +64,10 @@ const projectHandling = function () {
         }
       }
     });
+  }
+  catch (e) {
+    console.log('Error occured trying to remove a project' + e.message);
+  }
   }
 
   function printOutArray() {
@@ -68,7 +79,12 @@ const projectHandling = function () {
    * @returns The array of project
    */
   function getArray() {
+    try {
     return projectList;
+    }
+    catch (e) {
+      console.log('Error occured trying to get the projects array' + e.message);
+    }
   }
 
   return { addProject, removeProject, printOutArray, getArray };

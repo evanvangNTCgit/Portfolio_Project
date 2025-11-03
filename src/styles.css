@@ -125,16 +125,23 @@ button:hover {
 
 #projectList {
   margin: 20px;
-  background-color: cadetblue;
+  background-color: #E56B6F;
   padding: 15px;
+}
+
+#projectList > *{
+  padding: 10px;
 }
 
 #projectList > div {
   margin: 10px;
-  background-color: #fff;
-  padding: 5px;
+  background-color: #0F8B8D;
+  color: white;
+  padding: 10px;
 }
 
 #projectList > button {
   margin: 0 10px 0 10px;
+  background-color: #0F8B8D;
+  color: white;
 }

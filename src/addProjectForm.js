@@ -1,5 +1,6 @@
 import { sanitize } from "./sanitize.js";
 import { generateCSRFToken } from "./generateCSRFToken.js";
+// Sprint B3 Part 3 My imports and exports
 
 /**
  * Sprint B2 Part 2:
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
     sessionStorage.setItem('Date of last Token', Date.now());
   } else {
-    sessionStorage.setItem('csrfToken', generateCSRFToken());
+    sessionStorage.setItem('csrfToken', generateCSRFToken(sessionStorage.getItem('Date of last Token')));
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
   }
   // sessionStorage.setItem('csrfToken', 32); // Failed token check
@@ -202,7 +203,7 @@ submitButon.addEventListener('click', (e) => {
       // Okay so it have been less than five minutes do not make a new token for the user.
       console.log('Please wait five minutes');
     } else {
-      const token = generateCSRFToken();
+      const token = generateCSRFToken(sessionStorage.getItem('Date of last Token'));
       sessionStorage.setItem('csrfToken', token);
       // Alright lets also set the closure to this token since current user got a new one as well.
       userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));

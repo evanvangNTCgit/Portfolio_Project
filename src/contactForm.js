@@ -1,13 +1,12 @@
-import { generateCSRFToken } from "./generateCSRFToken.js";
-import { sanitize } from "./sanitize.js";
-import { validatePhoneNumber, validateEmail, validateName } from "./validationMethods.js";
+import { generateCSRFToken } from './generateCSRFToken.js';
+import { sanitize } from './sanitize.js';
+import {
+  validatePhoneNumber,
+  validateEmail,
+  validateName,
+} from './validationMethods.js';
+// Sprint B3 Part 3 My imports and exports
 
-/**
- * Sprint B2 Part 2:
- * Okay I can use a closure to make sure that can store users current token in the session along with the input
- * I must protect this with the closure so that nothing else can tamper with users current token
- * And compare it with the session token
- */
 function userTokenInput() {
   // This will store users current token..
   // When submitting it will be compared to the value stored here.
@@ -39,10 +38,13 @@ const userTokenCurrently = userTokenInput();
 document.addEventListener('DOMContentLoaded', () => {
   // Okay get the current token if there is one or generate it on page load.
   if (sessionStorage.getItem('csrfToken') !== null) {
-    userTokenCurrently.setCurrentToken(generateCSRFToken());
+    userTokenCurrently.setCurrentToken(
+      generateCSRFToken(sessionStorage.getItem('Date of last Token'))
+    );
     sessionStorage.setItem('Date of last Token', Date.now());
   } else {
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
+    sessionStorage.setItem('Date of last Token', Date.now());
   }
   // sessionStorage.setItem('csrfToken', 123); Failed token check
   console.table(sessionStorage);
@@ -130,29 +132,24 @@ submitBtn.addEventListener('click', (event) => {
     if (!form) {
       throw new Error('Could not find the form element for submission');
     } else {
-      // Sprint B2:
+      // Sprint B3:
+      // Now the generateCSRF Token method requires a date that will check if its been five minutes past.
       // Generating a token when user submits
       // As well as checking for a user cool down of five minutes
-      if (
-        !tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[0]
-      ) {
-        // Okay so it have been less than five minutes do not make a new token for the user.
-        console.log('Please wait five minutes');
-      } else {
-        const token = generateCSRFToken();
-        sessionStorage.setItem('csrfToken', token);
-        // Alright lets also set the closure to this token since current user got a new one as well.
-        userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
-        sessionStorage.setItem('Date of last Token', Date.now());
-      }
+      const token = generateCSRFToken(
+        sessionStorage.getItem('Date of last Token')
+      );
+      sessionStorage.setItem('csrfToken', token);
+      // Alright lets also set the closure to this token since current user got a new one as well.
+      userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
+      sessionStorage.setItem('Date of last Token', Date.now());
 
-      // Sprint B2 Part 2:
-      // Here we check if my private field collected at user login is the same as the one currently on page.
       if (
         sessionStorage.getItem('csrfToken') ===
         userTokenCurrently.getTokenComparison()
       ) {
         form.submit();
+        console.table(sessionStorage);
       } else {
         window.alert('LOG BACK ON TO YOUR ACCOUNT.');
       }
@@ -161,23 +158,3 @@ submitBtn.addEventListener('click', (event) => {
     console.log(`Error happend trying to submit form: ${e.message}`);
   }
 });
-
-// SPrint B2 Part 2:
-// Adding rate limiting.
-function tokenCoolDownCheck(date) {
-  date = parseInt(date);
-  let fiveMinutes = 300000; // In milliseconds
-  let currentDate = Date.now();
-
-  // Here we calculate the minutes user has to wait yet.
-  let minutesToWait = (
-    (date + fiveMinutes - currentDate) /
-    (300000 / 5)
-  ).toPrecision(1);
-
-  if (date + fiveMinutes < currentDate) {
-    return [true, minutesToWait];
-  } else {
-    return [false, minutesToWait];
-  }
-}
