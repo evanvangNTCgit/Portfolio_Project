@@ -7,6 +7,7 @@ Sprint B3: CSS overhaul
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: sans-serif;
 }
 
 body {
@@ -29,6 +30,7 @@ body {
   margin: 10px;
   font-size: 20px;
   text-decoration: none;
+  padding: 5px;
 }
 
 img {
@@ -49,6 +51,11 @@ button:hover {
 
 .indexContainer > h1 {
   justify-self: center;
+}
+
+#funFactSection {
+  justify-self: center;
+  margin: 30px;
 }
 
 /* CONTACT FORM AREA */

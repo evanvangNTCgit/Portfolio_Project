@@ -19,6 +19,9 @@ const projectClass = class {
 // Now I will use closure here to make sure that a private field of projects is stored.
 // This should ensure that I can see when debugging later where code is pushing projects into an array
 const projectHandling = function () {
+  // Sprint B3 Part 1:
+// using arrays to store objects for my projects.
+
   /**
    * I plan on having a private array here
    * Then some methods that can do stuff with this private field

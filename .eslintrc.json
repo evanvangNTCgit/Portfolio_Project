@@ -22,5 +22,8 @@
     "yoda": "error",
     "no-unneeded-ternary": "error",
     "no-nested-ternary": "error"
+  },
+  "parserOptions": {
+    "sourceType": "module"
   }
 }
