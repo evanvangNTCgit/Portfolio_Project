@@ -1,13 +1,6 @@
-import { sanitize } from "./sanitize.js";
-import { generateCSRFToken } from "./generateCSRFToken.js";
-// Sprint B3 Part 3 My imports and exports
+import { sanitize } from './sanitize.js';
+import { generateCSRFToken } from './generateCSRFToken.js';
 
-/**
- * Sprint B2 Part 2:
- * Okay I can use a closure to make sure that can store users current token in the session along with the input
- * I must protect this with the closure so that nothing else can tamper with users current token
- * And compare it with the session token
- */
 function userTokenInput() {
   // This will store users current token..
   // When submitting it will be compared to the value stored here.
@@ -42,20 +35,15 @@ document.addEventListener('DOMContentLoaded', () => {
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
     sessionStorage.setItem('Date of last Token', Date.now());
   } else {
-    sessionStorage.setItem('csrfToken', generateCSRFToken(sessionStorage.getItem('Date of last Token')));
+    sessionStorage.setItem(
+      'csrfToken',
+      generateCSRFToken(sessionStorage.getItem('Date of last Token'))
+    );
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
   }
   // sessionStorage.setItem('csrfToken', 32); // Failed token check
   console.table(sessionStorage);
-  console.log(userTokenCurrently.getTokenComparison());
 });
-
-let projectInput = {
-  title: '',
-  desc: '',
-  tTags: [],
-  file: 'nothing',
-};
 
 // Sprint B2 Part 2:
 // Sanitizing input of all fields in my add project form.
@@ -139,7 +127,6 @@ function checkFileInput(input) {
   try {
     // We check if the file submitted by the user is a PNG or JPG. Which are image file extensions.
     if (input.includes('JPG') || input.includes('PNG')) {
-      projectInput.file = input;
       return true;
     } else {
       // Let the user know the file is not valid.
@@ -151,44 +138,61 @@ function checkFileInput(input) {
   }
 }
 
+// TODO
+/**
+ * Part 3 also improbing my error messaging here
+ * now whenever a new project is submitted lets add it to the local storage in JSON.stringify format.
+ */
+let projectInput = {
+  title: '',
+  desc: '',
+  tTags: [],
+};
+
 const submitButon = document.getElementById('submit-buttonPA');
 submitButon.addEventListener('click', (e) => {
   try {
+    let validInput = true;
+
+    /**
+     * id
+     * title
+     * description
+     * TTag
+     */
+
     // Prevent my form from submitting before checking inputs.
     e.preventDefault();
 
-    // Sprint B2 Part 2:
     // Sanitizing input as well in the submission so that it cannot simply be retyped in.
     if (!checkFileInput(imageInput.value)) {
-      // Ok stop this function something didnt pass...
-      return;
+      document.getElementById('badImgMess').classList.remove('hiddenP');
+      validInput = false;
+    } else {
+      document.getElementById('badImgMess').classList.add('hiddenP');
     }
     // Check if the user put in a technlogy tag...
     if (projectInput.tTags <= 0) {
-      window.alert('Please choose one or more technlogy tag(s).');
-
-      // Ok stop this function something didnt pass...
-      return;
+      document.getElementById('badTTagMess').classList.remove('hiddenP');
+      validInput = false;
+    } else {
+      document.getElementById('badTTagMess').classList.add('hiddenP');
     }
     // Check if the user put in a description.
     if (projectInput.desc.length <= 0) {
-      window.alert('Please put in a description.');
-
-      // Ok stop this function something didnt pass...
-      return;
+      document.getElementById('badDescMess').classList.remove('hiddenP');
+      validInput = false;
     } else {
+      document.getElementById('badDescMess').classList.add('hiddenP');
       projectInput.desc = sanitize(projectInput.desc);
-      // console.log('sanitized project input desc', projectInput.desc);
     }
     // Check if the user put in a title.
     if (projectInput.title.length <= 0) {
-      window.alert('Please put in a valid title.');
-
-      // Ok stop this function something didnt pass...
-      return;
+      document.getElementById('badTitleMess').classList.remove('hiddenP');
+      validInput = false;
     } else {
+      document.getElementById('badTitleMess').classList.add('hiddenP');
       projectInput.title = sanitize(projectInput.title);
-      // console.log('sanitized title', projectInput.title);
     }
 
     // Ok it passed everything lets submit this form.
@@ -196,28 +200,36 @@ submitButon.addEventListener('click', (e) => {
     console.log(
       tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[0]
     );
-    // Sprint B2:
     // Generating a token when user submits
     // As well as checking for a user cool down of five minutes
     if (!tokenCoolDownCheck(sessionStorage.getItem('Date of last Token'))[0]) {
       // Okay so it have been less than five minutes do not make a new token for the user.
       console.log('Please wait five minutes');
     } else {
-      const token = generateCSRFToken(sessionStorage.getItem('Date of last Token'));
+      const token = generateCSRFToken(
+        sessionStorage.getItem('Date of last Token')
+      );
       sessionStorage.setItem('csrfToken', token);
       // Alright lets also set the closure to this token since current user got a new one as well.
       userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
       sessionStorage.setItem('Date of last Token', Date.now());
     }
 
-    // Sprint B2 Part 2:
     // Here we check if my private field collected at user login is the same as the one currently on page.
     if (
       sessionStorage.getItem('csrfToken') ===
+        userTokenCurrently.getTokenComparison() &&
+      validInput
+    ) {
+
+      localStorage.setItem('userAddedProj', JSON.stringify(projectInput));
+      console.table(localStorage);
+
+      form.submit();
+    } else if (
+      !sessionStorage.getItem('csrfToken') ===
       userTokenCurrently.getTokenComparison()
     ) {
-      form.submit();
-    } else {
       window.alert('LOG BACK ON TO YOUR ACCOUNT.');
     }
   } catch (e) {
@@ -225,7 +237,6 @@ submitButon.addEventListener('click', (e) => {
   }
 });
 
-// SPrint B2 Part 2:
 // Adding rate limiting.
 function tokenCoolDownCheck(date) {
   date = parseInt(date);

@@ -92,6 +92,16 @@ button:hover {
   font-size: 40px;
 }
 
+.warningP{
+  background-color: white;
+  color: black;
+  padding: 10px;
+}
+
+.hiddenP{
+  display: none;
+}
+
 /* Add Project Form Area */
 
 .project-form-container {

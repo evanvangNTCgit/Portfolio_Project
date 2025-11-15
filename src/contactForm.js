@@ -5,7 +5,6 @@ import {
   validateEmail,
   validateName,
 } from './validationMethods.js';
-// Sprint B3 Part 3 My imports and exports
 
 function userTokenInput() {
   // This will store users current token..
@@ -33,8 +32,12 @@ function userTokenInput() {
 
 // This is what will store users current token.
 const userTokenCurrently = userTokenInput();
-
-// So right when the content is loaded get the current value (if there is one) of the user.
+// TODO
+/**
+ * Part 3 Geolocation
+ * Adding the geoLocation of client to session storage.
+ * So that more data is collected from client.
+ */
 document.addEventListener('DOMContentLoaded', () => {
   // Okay get the current token if there is one or generate it on page load.
   if (sessionStorage.getItem('csrfToken') !== null) {
@@ -46,7 +49,18 @@ document.addEventListener('DOMContentLoaded', () => {
     userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
     sessionStorage.setItem('Date of last Token', Date.now());
   }
-  // sessionStorage.setItem('csrfToken', 123); Failed token check
+
+  window.navigator.geolocation.getCurrentPosition((position) => {
+    sessionStorage.setItem(
+      'Position of client',
+      `Lat: ${position.coords.latitude} Lon: ${position.coords.longitude}`
+    ),
+      null,
+      () => {
+        console.log('Failed to get client geoLocation');
+      };
+  });
+
   console.table(sessionStorage);
 });
 
@@ -55,16 +69,6 @@ const phoneNumberBox = document.getElementById('phoneNumber');
 if (!phoneNumberBox) {
   console.log('Could not find phone number input box');
 }
-const emailBox = document.getElementById('email');
-if (!emailBox) {
-  console.log('Could not find email input box');
-}
-const nameBox = document.getElementById('name');
-if (!nameBox) {
-  console.log('Could not find name input box');
-}
-const messageBox = document.getElementById('message');
-
 // This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
 phoneNumberBox.addEventListener('input', () => {
   if (!validatePhoneNumber(phoneNumberBox.value)) {
@@ -74,6 +78,10 @@ phoneNumberBox.addEventListener('input', () => {
   }
 });
 
+const emailBox = document.getElementById('email');
+if (!emailBox) {
+  console.log('Could not find email input box');
+}
 // This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
 emailBox.addEventListener('input', () => {
   if (!validateEmail(emailBox.value)) {
@@ -83,6 +91,11 @@ emailBox.addEventListener('input', () => {
   }
 });
 
+const nameBox = document.getElementById('name');
+if (!nameBox) {
+  console.log('Could not find name input box');
+}
+const messageBox = document.getElementById('message');
 // This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
 nameBox.addEventListener('input', () => {
   if (!validateName(nameBox.value)) {
@@ -94,33 +107,38 @@ nameBox.addEventListener('input', () => {
 
 const submitBtn = document.getElementById('submit-button');
 submitBtn.addEventListener('click', (event) => {
+  /**
+   * Part 3 Using better error messages here in the user submission area
+   * Instead of window alerting and automatically stopping submission at one fail
+   * check multiple and let user know of all invalid input(s)
+   */
   try {
-    event.preventDefault();
+    let isValid = true;
 
-    // Sprint B2:
+    event.preventDefault();
     // Sanitizing User input.
     // Let user know if email is not valid.
     if (!validateEmail(emailBox.value)) {
-      window.alert('Email is not valid!');
-      return;
+      isValid = false;
+      document.getElementById('badEmailMess').classList.remove('hiddenP');
     } else {
-      // console.log('Sanitized email');
+      document.getElementById('badEmailMess').classList.add('hiddenP');
       emailBox.value = sanitize(emailBox.value);
     }
     // Let user know if phonenumber is not valid.
     if (!validatePhoneNumber(phoneNumberBox.value)) {
-      window.alert('Phone number is not valid!');
-      return;
+      isValid = false;
+      document.getElementById('badPhoneMess').classList.remove('hiddenP');
     } else {
-      // console.log('Sanitized phone number');
+      document.getElementById('badPhoneMess').classList.add('hiddenP');
       phoneNumberBox.value = sanitize(phoneNumberBox.value);
     }
     // Let user know name is not valid.
     if (!validateName(nameBox.value)) {
-      window.alert('Name is not valid!');
-      return;
+      isValid = false;
+      document.getElementById('badNameMess').classList.remove('hiddenP');
     } else {
-      // console.log('Sanitized namebox');
+      document.getElementById('badNameMess').classList.add('hiddenP');
       nameBox.value = sanitize(nameBox.value);
     }
     if (messageBox.value) {
@@ -132,7 +150,6 @@ submitBtn.addEventListener('click', (event) => {
     if (!form) {
       throw new Error('Could not find the form element for submission');
     } else {
-      // Sprint B3:
       // Now the generateCSRF Token method requires a date that will check if its been five minutes past.
       // Generating a token when user submits
       // As well as checking for a user cool down of five minutes
@@ -146,11 +163,13 @@ submitBtn.addEventListener('click', (event) => {
 
       if (
         sessionStorage.getItem('csrfToken') ===
-        userTokenCurrently.getTokenComparison()
+          userTokenCurrently.getTokenComparison() &&
+        isValid
       ) {
         form.submit();
         console.table(sessionStorage);
-      } else {
+      } else if (!sessionStorage.getItem('csrfToken') ===
+          userTokenCurrently.getTokenComparison()) {
         window.alert('LOG BACK ON TO YOUR ACCOUNT.');
       }
     }

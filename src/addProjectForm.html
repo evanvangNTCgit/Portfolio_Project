@@ -25,6 +25,7 @@
         <div class="inputArea">
           <label for="projecttitle">Project Title</label>
           <input type="text" id="projecttitle" name="projecttitle" placeholder="Zoo 1.0A"/>
+          <p class="warningP hiddenP" id="badTitleMess">!Title not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">
@@ -38,6 +39,7 @@
             cols="50"
             maxlength="200"
           ></textarea>
+          <p class="warningP hiddenP" id="badDescMess">!Description not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">
@@ -47,12 +49,14 @@
           <button class="technologyTag" id="CSS">CSS</button>
           <button class="technologyTag" id="C#">C#</button>
           <button class="technologyTag" id="SQL">SQL</button>
+          <p class="warningP hiddenP" id="badTTagMess">!TechnologyTags not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">
           <label for="imageFile">Image: </label>
           <p>ONLY PNG and JPG</p>
           <input type="file" id="imageFile" name="imageFile">
+          <p class="warningP hiddenP" id="badImgMess">!Image not valid please try again and resubmit!</p>
         </div>
         <button type="submit" id="submit-buttonPA">Submit</button>
       </form>

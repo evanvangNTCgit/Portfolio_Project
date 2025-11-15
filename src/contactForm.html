@@ -22,10 +22,13 @@
       
     <div class="contact-form-container">
       <h2>Contact Evan Vang</h2>
+      <h4>Location is tracked to filter contact forms by location</h4>
+      <h5>Location is not required</h5>
       <form id="contactForm">
         <div class="inputArea">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" placeholder="Joe"/>
+          <p class="warningP hiddenP" id="badNameMess">!Name not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">
@@ -36,6 +39,7 @@
             name="email"
             placeholder="Joe123@gmail.com"
           />
+          <p class="warningP hiddenP" id="badEmailMess">!Email not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">
@@ -49,6 +53,7 @@
             placeholder="715-123-4567"
             required
           />
+          <p class="warningP hiddenP" id="badPhoneMess">!Phone number not valid please try again and resubmit!</p>
         </div>
 
         <div class="inputArea">

@@ -1,6 +1,3 @@
-// Sprint B3 Part Part 3
-// Here I use an API to get a fun fact. 
-
 // https://publicapi.dev/random-useless-facts-api
 const funFactURL = 'https://uselessfacts.jsph.pl/random.json';
 const funFactH2 = document.getElementById('funFactIndex');

@@ -1,5 +1,25 @@
-import { sanitize } from "./sanitize.js";
-// Sprint B3 Part 3 My imports and exports
+import { sanitize } from './sanitize.js';
+
+let projectSchema = {
+  title: 'Project',
+  description: 'A schema for Evans project JSON object to follow.',
+  type: 'object',
+  properties: {
+    id: { type: 'number' },
+    title: { type: 'string' },
+    description: { type: 'string' },
+    technologiesUsed: { type: 'string' },
+  },
+  required: ['id', 'title', 'description', 'technologiesUsed'],
+  additionalProperties: false,
+};
+let testObj = {
+  id: 6,
+  title: 'Test',
+  description: 'this is a test',
+  technologiesUsed: 'HTML and CSS',
+};
+console.log(tv4.validate(testObj, projectSchema));
 
 // Creating a project class for my portfolio items.
 // I have a private field for the ID.
@@ -15,18 +35,27 @@ const projectClass = class {
   get getProjectID() {
     return this.#id;
   }
+
+  // TODO
+  /**
+   * Part 2:
+   * Turns out stringify cannot keep private fields
+   * The solutions is to make your own stringify method.
+   * But this would make the private property of ID no longer private so we must be careful with this.
+   */
+  toJSON() {
+    return {
+      id: this.getProjectID,
+      title: this.title,
+      description: this.description,
+      technologiesUsed: this.technologiesUsed,
+    };
+  }
 };
 
 // Now I will use closure here to make sure that a private field of projects is stored.
 // This should ensure that I can see when debugging later where code is pushing projects into an array
 const projectHandling = function () {
-// Sprint B3 Part 1:
-// using arrays to store objects for my projects.
-
-  /**
-   * I plan on having a private array here
-   * Then some methods that can do stuff with this private field
-   */
   let projectList = new Array(0);
 
   /**
@@ -35,12 +64,36 @@ const projectHandling = function () {
    * This can help when someone else or maybe me cannot accedentally push something into this array thinking it was something else.
    * @param {*} proj this is the project getting pushed into the array.
    */
+
+  // TODO
+  /**
+   * Part 2:
+   * I will have the proj get turned into JSON format when it is pushed in.
+   *
+   * I can also validate here that the ID is not duplicated among various projects.
+   *
+   * GetArray Function:
+   * Then when my code wants the projects I can use array.map to quickly parse each project in this stringified array and return the parsed projects.
+   */
   function addProject(proj) {
     try {
-    projectList.push(proj);
-    }
-    catch (e){
-      console.log('Error happened in trying to push a project' + e.message);
+      projectList.forEach((p) => {
+        if (JSON.parse(p).id === Number(proj.getProjectID)) {
+          throw new Error('Please do not use duplicate Project IDs ');
+        }
+      });
+      // let stringified = proj.stringify();
+      let stringified = JSON.stringify(proj);
+      console.log(tv4.validate(JSON.parse(stringified), projectSchema), 'Project being added passed my schema test');
+
+      // If the added project matches REQUIRED SCHEMA then..
+      if (tv4.validate(JSON.parse(stringified), projectSchema)) {
+        projectList.push(stringified);
+      } else {
+        console.log('Project wished to be added did not match required schema \nPlease double check object being added.');
+      }
+    } catch (e) {
+      console.log('Error happened in trying to push a project ' + e.message);
     }
   }
 
@@ -56,22 +109,22 @@ const projectHandling = function () {
      * And splice it at that index.
      */
     try {
-    projectList.forEach((p) => {
-      if (p.getProjectID === Id) {
-        let Index = projectList.indexOf(p);
-        if (Index > -1) {
-          projectList.splice(Index, 1);
+      projectList.forEach((p) => {
+        if (p.getProjectID === Id) {
+          let Index = projectList.indexOf(p);
+          if (Index > -1) {
+            projectList.splice(Index, 1);
+          }
         }
-      }
-    });
-  }
-  catch (e) {
-    console.log('Error occured trying to remove a project' + e.message);
-  }
+      });
+    } catch (e) {
+      console.log('Error occured trying to remove a project' + e.message);
+    }
   }
 
   function printOutArray() {
-    console.table(projectList);
+    let parsedProjects = projectList.map((p) => JSON.parse(p));
+    console.table(parsedProjects);
   }
 
   /**
@@ -80,9 +133,9 @@ const projectHandling = function () {
    */
   function getArray() {
     try {
-    return projectList;
-    }
-    catch (e) {
+      let parsedProjects = projectList.map((p) => JSON.parse(p));
+      return parsedProjects;
+    } catch (e) {
       console.log('Error occured trying to get the projects array' + e.message);
     }
   }
@@ -95,7 +148,6 @@ const projectHandling = function () {
 const projectListArray = projectHandling();
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Populating projects
   let project1 = new projectClass(
     1,
     'Zoo 6.5B',
@@ -123,13 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function populateProjectList() {
-  // Sprint B1: Adding a try catch here. And making custom messages for potential errors.
   try {
     let projectDiv = document.getElementById('projectList');
     if (!projectDiv) {
       // I could throw an error here if it cannot get my projectList.
       // throw new Error('Error trying to find the projectDiv to populate Evan\'s projects into.');
-
       // Otherwise here I just make a new one in javascript.
 
       // Finding the other div's and removing it so its just my nav bar.
@@ -203,7 +253,6 @@ function populateProjectList() {
       let div = document.createElement('div');
       let para = document.createElement('p');
 
-      // Sprint B2 Part 3:
       // Using array desturing to hlpe populate my projects list.
       const { title, description } = p;
 
@@ -214,7 +263,7 @@ function populateProjectList() {
         // This class name is needed incase I need to access it later for a style or maybe a removal.
         div.className = 'projectListItem';
         div.id = `${p.title}`;
-        para.textContent = `ID: ${p.getProjectID} Title: ${title} | Desc: ${description}`;
+        para.textContent = `ID: ${p.id} Title: ${title} | Desc: ${description}`;
         projectDiv.append(div);
       } catch (e) {
         // If something goes wrong in appending my divs to the projectsDiv lets leave a friendly message for debugging.
@@ -230,7 +279,6 @@ function populateProjectList() {
 
 // This is a funciton to reload the projects back and put in a different title filter.
 function reloadProjectList() {
-  // Sprint B1: Adding a try catch and throwing errors if my variables cannot be found.
   try {
     const listToRemove = document.querySelectorAll('.projectListItem');
     if (!listToRemove) {
@@ -252,7 +300,6 @@ function reloadProjectList() {
 }
 
 function filterProject() {
-  // Sprint B1: Adding a try catch and throwing errors if my variables cannot be found.
   try {
     const projectFilterText = document.querySelector('#projectFilterInput');
     if (!projectFilterText) {
@@ -262,9 +309,7 @@ function filterProject() {
     if (!projectTitleCheck) {
       throw new Error('Project filter value was not found.');
     } else {
-      // Sprint B2 Part 1
       // Sanitizing input.
-      // console.log('SANITIZED PROJECT FILTER TEXT');
       projectFilterText.value = sanitize(projectFilterText);
     }
 
@@ -278,8 +323,6 @@ function filterProject() {
     try {
       projectListArray.getArray().forEach((p) => {
         // Go through each of the projects and see if the title matches what the user put in... If if did push it to my array. else remove it form the website projects container.
-
-        //Sprint B2 part 3
         // Using Array destructuring to get the title of a project
         const { title } = p;
         if (title === projectTitleCheck) {
