@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node portfolioServer/server.js",
-    "dev": "npx nodemon portfolioServer/server.js",
+    "start": "node portfolioServer/index.js",
+    "dev": "npx nodemon portfolioServer/index.js",
     "test": "echo \"Dummy Test passed\""
   },
   "keywords": [],

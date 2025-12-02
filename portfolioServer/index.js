@@ -13,7 +13,7 @@ const limit = rateLimit({
   max: 1000,
   message: 'Too many request',
 });
-// app.use(limit);
+ app.use(limit);
 
 // This allows me to parse JSON
 app.use(express.json());
