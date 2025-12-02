@@ -8,7 +8,7 @@ const app = express();
 const portNumber = process.env.PORT || 3000;
 
 // I need my projects
-const projects = require('../src/projects.json');
+const projects = require('./src/projects.json');
 // Found a way to limit client requests.
 const limit = rateLimit({
   windowMs: 600000, // 10 minutes in milliseconds.
