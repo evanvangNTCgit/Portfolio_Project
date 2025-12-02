@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node portfolioServer/server.js",
     "dev": "npx nodemon portfolioServer/server.js",
-    "test": "echo \"Error: no test specified\""
+    "test": "echo \"Dummy Test passed\""
   },
   "keywords": [],
   "author": "",

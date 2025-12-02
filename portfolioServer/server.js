@@ -92,6 +92,7 @@ app.post('/newProject', (req, res) => {
     projects.push(project);
     console.log(projects);
   } catch (e) {
+    res.sendStatus(404);
     console.log(e.message);
   }
 });
