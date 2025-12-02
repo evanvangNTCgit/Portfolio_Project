@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "title": "Zoo 6.5B",
+        "description": "A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.",
+        "technologiesUsed": "C#"
+    },
+    {
+        "id": 2,
+        "title": "Lego Manufacturer Database",
+        "description": "A SQL Database that has individual sets, manufacturers, themes, and employees",
+        "technologiesUsed": "SQL"
+    },
+    {
+        "id": 3,
+        "title": "Duck",
+        "description": "A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.",
+        "technologiesUsed": "C#"
+    }
+]
