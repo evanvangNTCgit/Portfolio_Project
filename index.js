@@ -8,7 +8,7 @@ const app = express();
 const portNumber = process.env.PORT || 3000;
 
 // I need my projects
-const projects = require('./src/projects.json');
+const projects = require('./projects.json');
 // Found a way to limit client requests.
 const limit = rateLimit({
   windowMs: 600000, // 10 minutes in milliseconds.
@@ -28,13 +28,13 @@ app.use(express.text());
  * And use middle ware to automatically overwrite my app.get('/')
  */
 // Giving server access to static zoo files.
-app.use(express.static(path.join(__dirname, '../src')));
+app.use(express.static(path.join(__dirname)));
 
-app.get('/', (req, res) => {
-  const filePath = path.join(__dirname, '../src/projects.json');
-  const read = fs.createReadStream(filePath);
-  read.pipe(res);
-});
+// app.get('/', (req, res) => {
+//   const filePath = path.join(__dirname, '../src/projects.json');
+//   const read = fs.createReadStream(filePath);
+//   read.pipe(res);
+// });
 
 // Here you can simply see all the projects
 // Data stored securley in this JSON.
