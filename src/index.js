@@ -1,3 +1,5 @@
+// THIS IS NOT FOR THE INDEX HTML PAGE;
+
 const path = require('path');
 const fs = require('fs');
 const rateLimit = require('express-rate-limit');
