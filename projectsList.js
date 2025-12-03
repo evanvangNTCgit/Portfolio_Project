@@ -8,7 +8,7 @@ let projectSchema = {
     id: { type: 'number' },
     title: { type: 'string' },
     description: { type: 'string' },
-    technologiesUsed: { type: 'string' },
+    technologiesUsed: { type: 'array' },
   },
   required: ['id', 'title', 'description', 'technologiesUsed'],
   additionalProperties: false,
@@ -35,14 +35,6 @@ const projectClass = class {
   get getProjectID() {
     return this.#id;
   }
-
-  // TODO
-  /**
-   * Part 2:
-   * Turns out stringify cannot keep private fields
-   * The solutions is to make your own stringify method.
-   * But this would make the private property of ID no longer private so we must be careful with this.
-   */
   toJSON() {
     return {
       id: this.getProjectID,
@@ -64,17 +56,6 @@ const projectHandling = function () {
    * This can help when someone else or maybe me cannot accedentally push something into this array thinking it was something else.
    * @param {*} proj this is the project getting pushed into the array.
    */
-
-  // TODO
-  /**
-   * Part 2:
-   * I will have the proj get turned into JSON format when it is pushed in.
-   *
-   * I can also validate here that the ID is not duplicated among various projects.
-   *
-   * GetArray Function:
-   * Then when my code wants the projects I can use array.map to quickly parse each project in this stringified array and return the parsed projects.
-   */
   function addProject(proj) {
     try {
       projectList.forEach((p) => {
@@ -84,13 +65,18 @@ const projectHandling = function () {
       });
       // let stringified = proj.stringify();
       let stringified = JSON.stringify(proj);
-      console.log(tv4.validate(JSON.parse(stringified), projectSchema), 'Project being added passed my schema test');
+      console.log(
+        tv4.validate(JSON.parse(stringified), projectSchema),
+        'Project being added passed my schema test'
+      );
 
       // If the added project matches REQUIRED SCHEMA then..
       if (tv4.validate(JSON.parse(stringified), projectSchema)) {
         projectList.push(stringified);
       } else {
-        console.log('Project wished to be added did not match required schema \nPlease double check object being added.');
+        console.log(
+          'Project wished to be added did not match required schema \nPlease double check object being added.'
+        );
       }
     } catch (e) {
       console.log('Error happened in trying to push a project ' + e.message);
@@ -147,29 +133,43 @@ const projectHandling = function () {
 // From being accessed anywhere.
 const projectListArray = projectHandling();
 
-document.addEventListener('DOMContentLoaded', () => {
-  let project1 = new projectClass(
-    1,
-    'Zoo 6.5B',
-    'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
-    'C#'
-  );
-  let project2 = new projectClass(
-    2,
-    'Lego Manufacturer Database',
-    'A SQL Database that has individual sets, manufacturers, themes, and employees',
-    'SQL'
-  );
-  let project3 = new projectClass(
-    3,
-    'Duck',
-    'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
-    'C#'
-  );
+document.addEventListener('DOMContentLoaded', async () => {
+  // let project1 = new projectClass(
+  //   1,
+  //   'Zoo 6.5B',
+  //   'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
+  //   'C#'
+  // );
+  // let project2 = new projectClass(
+  //   2,
+  //   'Lego Manufacturer Database',
+  //   'A SQL Database that has individual sets, manufacturers, themes, and employees',
+  //   'SQL'
+  // );
+  // let project3 = new projectClass(
+  //   3,
+  //   'Duck',
+  //   'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
+  //   'C#'
+  // );``
 
-  projectListArray.addProject(project1);
-  projectListArray.addProject(project2);
-  projectListArray.addProject(project3);
+  // projectListArray.addProject(project1);
+  // projectListArray.addProject(project2);
+  // projectListArray.addProject(project3);
+
+  // TODO
+  /**
+   * Okay so instead of manually instantiating a new prject object
+   * We can just fetch from my JSON file.
+   * Now the json file is an array of projects so we can loop through them all and add them to my projects list.
+   */
+  const theProjectJSON_Objects = await fetch('./projects.json').then((body) => {
+    return body.json();
+  });
+  console.log(theProjectJSON_Objects.length);
+  for (let i = 0; i < theProjectJSON_Objects.length; i++) {
+    projectListArray.addProject(theProjectJSON_Objects[i]);
+  }
 
   populateProjectList();
 });

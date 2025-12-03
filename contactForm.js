@@ -32,12 +32,6 @@ function userTokenInput() {
 
 // This is what will store users current token.
 const userTokenCurrently = userTokenInput();
-// TODO
-/**
- * Part 3 Geolocation
- * Adding the geoLocation of client to session storage.
- * So that more data is collected from client.
- */
 document.addEventListener('DOMContentLoaded', () => {
   // Okay get the current token if there is one or generate it on page load.
   if (sessionStorage.getItem('csrfToken') !== null) {
