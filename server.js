@@ -43,6 +43,8 @@ app.get('/projects', (req, res) => {
     // So if we have to await it we need an asynchronous function to await my JSON.
       const getTheProjectJson = async () => {
         const data = await fs.readFile('./projects.json');
+
+        // Now we can send the JSON response.
         res.json(JSON.parse(data));
       }
       getTheProjectJson();
