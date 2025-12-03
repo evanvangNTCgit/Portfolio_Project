@@ -178,13 +178,14 @@ submitButton.addEventListener('click', (e) => {
     sessionStorage.getItem('csrfToken') === userTokenCurrently.getTokenComparison() &&
     validInput
   ) {
-    localStorage.setItem('userAddedProj', JSON.stringify(projectInput));
+    let projetInputSet = JSON.stringify(projectInput)
+    localStorage.setItem('userAddedProj', projetInputSet);
     fetch('/newProject', {
       method: "POST",
-      body: JSON.stringify(projectInput)
+      body: projetInputSet
     });
     console.table(localStorage);
-    form.submit();
+    // form.submit();
   } else if (
     sessionStorage.getItem('csrfToken') !== userTokenCurrently.getTokenComparison()
   ) {

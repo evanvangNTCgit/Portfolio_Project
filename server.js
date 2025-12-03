@@ -1,7 +1,7 @@
 // THIS IS NOT FOR THE INDEX HTML PAGE;
 
 const path = require('path');
-const fs = require('fs');
+const fs = require('fs').promises;
 const rateLimit = require('express-rate-limit');
 const express = require('express');
 const app = express();
@@ -9,13 +9,14 @@ const portNumber = process.env.PORT || 3000;
 
 // I need my projects
 const projects = require('./projects.json');
+const { json } = require('stream/consumers');
 // Found a way to limit client requests.
 const limit = rateLimit({
   windowMs: 600000, // 10 minutes in milliseconds.
   max: 1000,
   message: 'Too many request',
 });
- app.use(limit);
+app.use(limit);
 
 // This allows me to parse JSON
 app.use(express.json());
@@ -29,12 +30,6 @@ app.use(express.text());
  */
 // Giving server access to static zoo files.
 app.use(express.static(path.join(__dirname)));
-
-// app.get('/', (req, res) => {
-//   const filePath = path.join(__dirname, '../src/projects.json');
-//   const read = fs.createReadStream(filePath);
-//   read.pipe(res);
-// });
 
 // Here you can simply see all the projects
 // Data stored securley in this JSON.
@@ -81,21 +76,63 @@ app.get('/projects/:id', (req, res) => {
 // Okay so I am handling JSON data.
 
 // In this section I plan to have the application post a submitted project that followed my TV4 JSON validation.
-app.post('/newProject', (req, res) => {
+app.post('/newProject', (req, res, next) => {
   try {
     console.log('User submitted a new project');
     console.log(req.body);
 
     // We have to give an id here though
-    let project = JSON.parse(req.body);
-    project.id = projects.length + 1;
+    let projectInput = JSON.parse(req.body);
 
+    const id = projects.length + 1;
+    const projectToAdd = {
+      id: id,
+      title: projectInput.title,
+      description: projectInput.desc,
+      technologiesUsed: projectInput.tTags,
+    };
     // It is already validated at the addproject file so we can just push it here.
-    projects.push(project);
-    console.log(projects);
+
+    try {
+      // const stringifiedProjectToAdd = JSON.stringify(projectToAdd);
+      // console.log(
+      //   `Users Project to add \n----------------------------\n${stringifiedProjectToAdd}`
+      // );
+
+      projects.push(projectToAdd);
+
+      /**
+       * Alright this function reads a file
+       * Then parses the file (for JSON)
+       * Then I can overwrite the parsed JSON file
+       * Then set that modified version of the parsed json file TO THE ORIGINAL JSON FILE
+       */
+      const overwriteProjectsJSON = (fn, value) => {
+        fs.readFile(fn)
+          .then((body) => JSON.parse(body))
+          .then((json) => {
+            let n = json.push(value);
+            json.value = n;
+            return json;
+          })
+          .then((json) => JSON.stringify(json))
+          .then((body) => fs.writeFile(fn, body))
+          .catch((err) => console.error(err));
+      };
+
+      overwriteProjectsJSON('./projects.json', projectToAdd);
+      console.table(projects);
+    } catch (e) {
+      throw new Error(
+        `Error in pushing Users new project to the projecs.json likely does not have the file. \n ${e.message}`
+      );
+    }
   } catch (e) {
     res.sendStatus(404);
-    console.log(e.message);
+    console.error(
+      `Error in adding user's new project \n ${e.message} \n ${e.message}`
+    );
+    next(e);
   }
 });
 
