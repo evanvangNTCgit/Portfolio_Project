@@ -42,7 +42,7 @@ app.get('/projects', (req, res) => {
     // Okay its now a promise instead of an immediate file write. So I have to await it lets make a function for that here.
     // So if we have to await it we need an asynchronous function to await my JSON.
       const getTheProjectJson = async () => {
-        const data = await fs.readFile('./projects.json', 'utf-8');
+        const data = await fs.readFile('./projects.json');
         res.json(JSON.parse(data));
       }
       getTheProjectJson();
