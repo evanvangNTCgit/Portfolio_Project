@@ -58,6 +58,17 @@ button:hover {
   margin: 30px;
 }
 
+#installBanner{
+  background-color: #E56B6F;
+  font-size: large;
+}
+
+#installBanner > button {
+  margin: 10px;
+  font-size: large;
+  padding: 10px;
+}
+
 /* CONTACT FORM AREA */
 
 .contact-form-container {

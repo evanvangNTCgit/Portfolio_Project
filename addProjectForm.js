@@ -1,5 +1,6 @@
 import { sanitize } from './sanitize.js';
 import { generateCSRFToken } from './generateCSRFToken.js';
+import { notify, defaultOptions } from './notify.js';
 
 function userTokenInput() {
   // Store the current token value for comparison.
@@ -92,7 +93,11 @@ technologyTags.forEach((btn) => {
 function checkFileInput(input) {
   if (!input) return false;
   const fileName = input.toLowerCase();
-  if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg') || fileName.endsWith('.png')) {
+  if (
+    fileName.endsWith('.jpg') ||
+    fileName.endsWith('.jpeg') ||
+    fileName.endsWith('.png')
+  ) {
     return true;
   } else {
     // Show inline warning instead of alert (you can adjust this)
@@ -170,24 +175,33 @@ submitButton.addEventListener('click', (e) => {
     userTokenCurrently.setCurrentToken(newToken);
     sessionStorage.setItem('Date of last Token', Date.now());
   } else {
-    console.log('Please wait five minutes before submitting again.');
+    // console.log('Please wait five minutes before submitting again.');
   }
 
   // Validate CSRF token and submit form if valid
   if (
-    sessionStorage.getItem('csrfToken') === userTokenCurrently.getTokenComparison() &&
+    sessionStorage.getItem('csrfToken') ===
+      userTokenCurrently.getTokenComparison() &&
     validInput
   ) {
-    let projetInputSet = JSON.stringify(projectInput)
+    let projetInputSet = JSON.stringify(projectInput);
     localStorage.setItem('userAddedProj', projetInputSet);
     fetch('/newProject', {
-      method: "POST",
-      body: projetInputSet
+      method: 'POST',
+      body: projetInputSet,
     });
-    console.table(localStorage);
-    // form.submit();
+    const submissionOptions = {
+      icon: 'Check_icon.png',
+      data: {
+        timestamp: Date.now(),
+      },
+    };
+    // Sprint C3 Notifying user when the project has been submitted.
+    notify('Project has been submitted to Evan Vang!', submissionOptions);
+    form.submit();
   } else if (
-    sessionStorage.getItem('csrfToken') !== userTokenCurrently.getTokenComparison()
+    sessionStorage.getItem('csrfToken') !==
+    userTokenCurrently.getTokenComparison()
   ) {
     window.alert('LOG BACK ON TO YOUR ACCOUNT.');
   }

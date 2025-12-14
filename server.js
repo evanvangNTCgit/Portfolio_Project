@@ -134,6 +134,7 @@ app.post('/newProject', (req, res, next) => {
 
       overwriteProjectsJSON('./projects.json', projectToAdd);
       console.table(projects);
+      res.status(200);
     } catch (e) {
       throw new Error(
         `Error in pushing Users new project to the projecs.json likely does not have the file. \n ${e.message}`
