@@ -68,39 +68,3 @@ document.addEventListener('DOMContentLoaded', () => {
   //   2000
   // );
 });
-
-// Sprint C3 The installation code.
-
-let installPrompt = null;
-// After the browser determines app is installable...
-// A before install prompt is fired.
-const installButton = document.getElementById('installBanner');
-window.addEventListener("beforeinstallprompt", (event) => {
-  console.log('Application supports installation!');
-  
-  // Prevents browser from displaying its own UI.
-  event.preventDefault();
-
-  // Passing in the event allows us to prompt the user to install the application.
-  installPrompt = event;
-  installButton.removeAttribute('hidden');
-});
-
-const disableInAppInstallPrompt = () => {
-  installPrompt = null;
-  installButton.setAttribute("hidden", "");
-}
-// TODO
-// Make this installable.
-installButton.addEventListener('click', async () => {
-  // Okay it was not installable or user did not get a prompt yet... Just return here;
-  if(!installPrompt){
-    return;
-  }
-
-  // Prompt the user for if they want an installation...
-  const result = await installPrompt.prompt();
-  console.log(`Install prompt was: ${result.outcome}`);
-  disableInAppInstallPrompt();
-})
-

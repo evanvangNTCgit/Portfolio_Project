@@ -19,6 +19,7 @@ const cachedFiles = [
     '/script.js',
     '/server.js',
     '/tv4.min.js',
+    '/installPrompt.js',
     '/validationMethods.js',
     '/notify.js',
     '/apple-touch-icon.png',

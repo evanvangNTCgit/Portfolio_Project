@@ -113,6 +113,10 @@ button:hover {
   display: none;
 }
 
+.hidden{
+  display: none;
+}
+
 /* Add Project Form Area */
 
 .project-form-container {
