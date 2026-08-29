@@ -29,13 +29,12 @@ const userTokenCurrently = userTokenInput();
 document.addEventListener('DOMContentLoaded', () => {
   let storedToken = sessionStorage.getItem('csrfToken');
   let lastTokenDate = sessionStorage.getItem('Date of last Token');
-
-  if (storedToken && lastTokenDate) {
+  if (storedToken && lastTokenDate && !(storedToken !== 'undefined') && !(lastTokenDate !== 'undefined')) {
     // Token exists, set current token.
     userTokenCurrently.setCurrentToken(storedToken);
   } else {
     // No token yet, generate a new one and set timestamp.
-    const newToken = generateCSRFToken(lastTokenDate || Date.now());
+    const newToken = generateCSRFToken();
     sessionStorage.setItem('csrfToken', newToken);
     sessionStorage.setItem('Date of last Token', Date.now());
     userTokenCurrently.setCurrentToken(newToken);
@@ -181,7 +180,7 @@ submitButton.addEventListener('click', (e) => {
   // Validate CSRF token and submit form if valid
   if (
     sessionStorage.getItem('csrfToken') ===
-      userTokenCurrently.getTokenComparison() &&
+    userTokenCurrently.getTokenComparison() &&
     validInput
   ) {
     let projetInputSet = JSON.stringify(projectInput);
@@ -196,7 +195,6 @@ submitButton.addEventListener('click', (e) => {
         timestamp: Date.now(),
       },
     };
-    // Sprint C3 Notifying user when the project has been submitted.
     notify('Project has been submitted to Evan Vang!', submissionOptions);
     form.submit();
   } else if (

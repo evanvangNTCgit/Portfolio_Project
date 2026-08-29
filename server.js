@@ -117,7 +117,7 @@ app.post('/newProject', (req, res, next) => {
             json.value = n;
             return json;
           })
-          .then((json) => JSON.stringify(json))
+          .then((json) => JSON.stringify(json, null, 4))
           .then((body) => fs.writeFile(fn, body))
           .catch((err) => console.error(err));
       };

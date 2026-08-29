@@ -126,7 +126,6 @@ const projectHandling = function () {
 const projectListArray = projectHandling();
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // TODO
   /**
    * Okay so instead of manually instantiating a new prject object
    * We can just fetch from my JSON file.

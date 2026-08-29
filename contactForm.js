@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Okay get the current token if there is one or generate it on page load.
   if (sessionStorage.getItem('csrfToken') !== null) {
     userTokenCurrently.setCurrentToken(
-      generateCSRFToken(sessionStorage.getItem('Date of last Token'))
+      generateCSRFToken()
     );
     sessionStorage.setItem('Date of last Token', Date.now());
   } else {
@@ -147,9 +147,7 @@ submitBtn.addEventListener('click', (event) => {
       // Now the generateCSRF Token method requires a date that will check if its been five minutes past.
       // Generating a token when user submits
       // As well as checking for a user cool down of five minutes
-      const token = generateCSRFToken(
-        sessionStorage.getItem('Date of last Token')
-      );
+      const token = generateCSRFToken();
       sessionStorage.setItem('csrfToken', token);
       // Alright lets also set the closure to this token since current user got a new one as well.
       userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));

@@ -1,12 +1,7 @@
 // CSRF token generator
 // Now requires data and will check to see if the data has been five minutes passed the last token generation.
-export const generateCSRFToken = function (data) {
+export const generateCSRFToken = function () {
   try {
-
-    if(!tokenCoolDownCheck(data)[0]){
-      throw new Error('Has not been five minutes yet. Please wait for another token.');
-    }
-
     // Create an array to hold 32 random bytes
     // 1 byte = 8 bits
     // 8 times 32 = 256 bits
