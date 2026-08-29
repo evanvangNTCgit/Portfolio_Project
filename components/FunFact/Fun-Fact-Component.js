@@ -21,27 +21,35 @@ export const FunFactComponent = class extends HTMLElement {
     }
 
     async Render() {
-        const funFactSection = document.createElement('section');
-        funFactSection.id = 'funFactSection';
+        try {
+            const funFactSection = document.createElement('section');
+            funFactSection.id = 'funFactSection';
 
-        const h1Header = document.createElement('h1');
-        h1Header.textContent = 'Refresh for a new fun fact!';
+            const h1Header = document.createElement('h1');
+            h1Header.textContent = 'Refresh for a new fun fact!';
 
-        // Fetch the fun fact.
-        const funFact = await getAFunFact();
-        const funFactIndex = document.createElement('h2');
-        funFactIndex.textContent = funFact;
+            // Fetch the fun fact.
+            const funFact = await getAFunFact();
+            const funFactIndex = document.createElement('h2');
+            funFactIndex.textContent = funFact;
 
-        const styling = document.createElement('style');
-        styling.textContent = `
+            const styling = document.createElement('style');
+            styling.textContent = `
         #funFactSection {
   justify-self: center;
   margin: 30px;
 }
         `
 
-        funFactSection.append(h1Header);
-        funFactSection.append(funFact);
-        funFactSection.append(styling);
+            funFactSection.append(h1Header);
+            funFactSection.append(funFact);
+
+            const shadowRoot = this.attachShadow({mode: 'open'});
+            shadowRoot.append(funFactSection);
+            shadowRoot.append(styling);
+        }
+        catch (err) {
+            console.error('Error trying to render fun fact component: ', err);
+        }
     }
 }
