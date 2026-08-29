@@ -34,7 +34,9 @@ const cachedFiles = [
   '/components/FunFact/Fun-Fact-Component.js',
 ]
 
-// Indivicually go through the files and cache.
+// Justice Code
+// Lets me see the individual files that failed to cache.
+// Function to cache files one by one and log results.
 const cacheFilesIndividually = async (cache, files) => {
   for (const file of files) {
     try {
@@ -44,10 +46,9 @@ const cacheFilesIndividually = async (cache, files) => {
       console.error(`Failed to cache: ${file}`, error);
     }
   }
-  console.log('Cached files');
 };
 
-// Install service worker and cache the files.
+// Install service worker and cahe files.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     // Open the cache
@@ -70,7 +71,6 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Now when activated.
 self.addEventListener('activate', (event) => {
   console.log('Service worker is activated');
   event.waitUntil(
@@ -88,6 +88,7 @@ self.addEventListener('activate', (event) => {
     })
   );
 });
+
 
 // Now to handle for when service worker fetches files.
 self.addEventListener('fetch', (event) => {

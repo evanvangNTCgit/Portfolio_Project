@@ -196,7 +196,6 @@ submitButton.addEventListener('click', (e) => {
       },
     };
     notify('Project has been submitted to Evan Vang!', submissionOptions);
-    form.submit();
   } else if (
     sessionStorage.getItem('csrfToken') !==
     userTokenCurrently.getTokenComparison()
