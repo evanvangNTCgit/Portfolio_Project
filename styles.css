@@ -53,11 +53,6 @@ button:hover {
   justify-self: center;
 }
 
-#funFactSection {
-  justify-self: center;
-  margin: 30px;
-}
-
 #installBanner{
   background-color: #E56B6F;
   font-size: large;

@@ -1,30 +1,6 @@
-import { notify, defaultOptions } from './notify.js';
-
-// https://publicapi.dev/random-useless-facts-api
-const funFactURL = 'https://uselessfacts.jsph.pl/random.json';
-const funFactH2 = document.getElementById('funFactIndex');
-
-// This function will set my H2 that will display the func fact to the page.
-const setFunFactText = function (fact) {
-  try {
-    funFactH2.textContent = fact;
-  } catch (e) {
-    console.log('Error occured trying to set fun fact.' + e);
-  }
-};
-
-
-if (navigator.onLine) {
-  fetch(funFactURL)
-    .then((response) => response.json())
-    .then((response) => setFunFactText(response.text))
-    .catch(
-      () => (funFactH2.textContent = 'Evan is a fan of the GreenBay Packers') // If an error occurs just do my own hard coded fun fact.
-    );
-} else {
-  console.log('User is offline');
-  funFactH2.textContent = 'Evan is a fan of the GreenBay Packers';
-}
+// Web Components
+import { FunFactComponent } from "./components/FunFact/Fun-Fact-Component.js";
+customElements.define('fun-fact', FunFactComponent);
 
 // Service Worker Registration
 const registerServiceWorker = async () => {
@@ -63,8 +39,4 @@ const askForNotification = () => {
 document.addEventListener('DOMContentLoaded', () => {
   registerServiceWorker();
   askForNotification();
-  // setTimeout(
-  //   notify('Thanks for allowing notifications!', defaultOptions),
-  //   2000
-  // );
 });

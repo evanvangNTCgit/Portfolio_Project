@@ -2,46 +2,48 @@ let cacheName = 'CSv1';
 
 // Files to cache.
 const cachedFiles = [
-    '/',
-    '/site.webmanifest',
-    '/index.html',
-    '/styles.css',
-    '/addProjectForm.html',
-    '/addProjectForm.js',
-    '/contactForm.html',
-    '/contactForm.js',
-    '/generateCSRFToken.js',
-    '/NewPFP-Photoroom.png',
-    '/projects.json',
-    '/projectsList.html',
-    '/projectsList.js',
-    '/sanitize.js',
-    '/script.js',
-    '/server.js',
-    '/tv4.min.js',
-    '/installPrompt.js',
-    '/validationMethods.js',
-    '/notify.js',
-    '/apple-touch-icon.png',
-    '/favicon-96x96.png',
-    '/favicon.ico',
-    '/favicon.svg',
-    '/web-app-manifest-192x192.png',
-    '/web-app-manifest-512x512.png',
-    '/Check_icon.png',
+  '/',
+  '/site.webmanifest',
+  '/index.html',
+  '/styles.css',
+  '/addProjectForm.html',
+  '/addProjectForm.js',
+  '/contactForm.html',
+  '/contactForm.js',
+  '/generateCSRFToken.js',
+  '/NewPFP-Photoroom.png',
+  '/projects.json',
+  '/projectsList.html',
+  '/projectsList.js',
+  '/sanitize.js',
+  '/script.js',
+  '/server.js',
+  '/tv4.min.js',
+  '/installPrompt.js',
+  '/validationMethods.js',
+  '/notify.js',
+  '/apple-touch-icon.png',
+  '/favicon-96x96.png',
+  '/favicon.ico',
+  '/favicon.svg',
+  '/web-app-manifest-192x192.png',
+  '/web-app-manifest-512x512.png',
+  '/Check_icon.png',
+  '/exports',
+  '/components/FunFact/Fun-Fact-Component.js',
 ]
 
 // Indivicually go through the files and cache.
 const cacheFilesIndividually = async (cache, files) => {
-    for (const file of files) {
-        try {
-            await cache.add(file);
-            console.log(`Cached successfully: ${file}`);
-        } catch (error) {
-            console.error(`Failed to cache: ${file}`, error);
-        }
+  for (const file of files) {
+    try {
+      await cache.add(file);
+      console.log(`Cached successfully: ${file}`);
+    } catch (error) {
+      console.error(`Failed to cache: ${file}`, error);
     }
-    console.log('Cached files');
+  }
+  console.log('Cached files');
 };
 
 // Install service worker and cache the files.
@@ -59,7 +61,7 @@ self.addEventListener('install', (event) => {
       .then(() => {
         // Now force the service worker to activate.
         console.log('All files should be cached service worker installed');
-        self.skipWaiting();
+        // self.skipWaiting();
       })
       .catch((err) => {
         console.log('Cache Failed:', err);
@@ -96,8 +98,8 @@ self.addEventListener('fetch', (event) => {
       // Return for if we have the file/request cached other wise try to go through the network.
       return response || fetch(event.request)
     })
-    .catch((err) => {
-      console.log('A fetch has failed', err);
-    })
+      .catch((err) => {
+        console.log('A fetch has failed', err);
+      })
   );
 });
