@@ -65,8 +65,6 @@ const projectHandling = function () {
       if (tv4.validate(JSON.parse(stringified), projectSchema)) {
         projectList.push(stringified);
       } else {
-        debugger;
-
         console.log(
           'Project wished to be added did not match required schema \nPlease double check object being added.'
         );

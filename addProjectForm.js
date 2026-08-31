@@ -123,8 +123,6 @@ function tokenCoolDownCheck(date) {
 submitButton.addEventListener('click', (e) => {
   e.preventDefault();
 
-  debugger;
-
   // Validate inputs and show/hide error messages
   let validInput = true;
 
