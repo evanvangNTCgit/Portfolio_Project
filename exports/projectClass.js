@@ -1,6 +1,5 @@
 export const Project = class {
-    constructor(id, title, description, technologiesUsed){
-        this.id = id;
+    constructor(title, description, technologiesUsed){
         this.title = title;
         this.description = description;
         this.technologiesUsed = technologiesUsed;

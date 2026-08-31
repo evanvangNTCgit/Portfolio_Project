@@ -95,8 +95,8 @@ app.post('/newProject', (req, res, next) => {
     const projectToAdd = {
       id: id,
       title: projectInput.title,
-      description: projectInput.desc,
-      technologiesUsed: projectInput.tTags,
+      description: projectInput.description,
+      technologiesUsed: projectInput.technologiesUsed,
     };
     // It is already validated at the addproject file so we can just push it here.
 

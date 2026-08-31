@@ -1,6 +1,7 @@
 import { sanitize } from './sanitize.js';
 import { generateCSRFToken } from './generateCSRFToken.js';
-import { notify, defaultOptions } from './notify.js';
+import { notify } from './notify.js';
+import { createProject } from './exports/projectFactory.js';
 
 function userTokenInput() {
   // Store the current token value for comparison.
@@ -44,11 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Data model for project input
-let projectInput = {
-  title: '',
-  desc: '',
-  tTags: [],
-};
+// let projectInput = {
+//   title: '',
+//   desc: '',
+//   tTags: [],
+// };
 
 // Elements
 const titleInput = document.getElementById('projecttitle');
@@ -58,17 +59,8 @@ const imageInput = document.getElementById('imageFile');
 const submitButton = document.getElementById('submit-buttonPA');
 const form = document.getElementById('projectForm');
 
-// Sanitize and update projectInput on title input
-titleInput.addEventListener('input', () => {
-  projectInput.title = sanitize(titleInput.value);
-  console.log('Title Input sanitized');
-});
-
-// Sanitize and update projectInput on description input
-descriptionInput.addEventListener('input', () => {
-  projectInput.desc = sanitize(descriptionInput.value);
-  console.log('Description sanitized');
-});
+// Users solected technology tags:
+let selectedTags = [];
 
 // Toggle technology tags selection
 technologyTags.forEach((btn) => {
@@ -77,12 +69,12 @@ technologyTags.forEach((btn) => {
 
     if (btn.style.backgroundColor === 'green') {
       btn.style.backgroundColor = 'white';
-      const index = projectInput.tTags.indexOf(btn.id);
-      if (index > -1) projectInput.tTags.splice(index, 1);
+      const index = selectedTags.indexOf(btn.id);
+      if (index > -1) selectedTags.splice(index, 1);
     } else {
       btn.style.backgroundColor = 'green';
-      if (!projectInput.tTags.includes(btn.id)) {
-        projectInput.tTags.push(btn.id);
+      if (!selectedTags.includes(btn.id)) {
+        selectedTags.push(btn.id);
       }
     }
   });
@@ -131,6 +123,8 @@ function tokenCoolDownCheck(date) {
 submitButton.addEventListener('click', (e) => {
   e.preventDefault();
 
+  debugger;
+
   // Validate inputs and show/hide error messages
   let validInput = true;
 
@@ -143,7 +137,7 @@ submitButton.addEventListener('click', (e) => {
   }
 
   // Technology tags validation
-  if (projectInput.tTags.length === 0) {
+  if (selectedTags.length === 0) {
     document.getElementById('badTTagMess')?.classList.remove('hiddenP');
     validInput = false;
   } else {
@@ -151,18 +145,20 @@ submitButton.addEventListener('click', (e) => {
   }
 
   // Description validation
-  if (projectInput.desc.length === 0) {
+  if (descriptionInput.value === '') {
     document.getElementById('badDescMess')?.classList.remove('hiddenP');
     validInput = false;
   } else {
+    descriptionInput.value = sanitize(titleInput.value);
     document.getElementById('badDescMess')?.classList.add('hiddenP');
   }
 
   // Title validation
-  if (projectInput.title.length === 0) {
+  if (titleInput.value === '') {
     document.getElementById('badTitleMess')?.classList.remove('hiddenP');
     validInput = false;
   } else {
+    titleInput.value = sanitize(titleInput.value);
     document.getElementById('badTitleMess')?.classList.add('hiddenP');
   }
 
@@ -183,11 +179,11 @@ submitButton.addEventListener('click', (e) => {
     userTokenCurrently.getTokenComparison() &&
     validInput
   ) {
-    let projetInputSet = JSON.stringify(projectInput);
-    localStorage.setItem('userAddedProj', projetInputSet);
+
+    let userProject = JSON.stringify(createProject(titleInput.value, descriptionInput.value, selectedTags));
     fetch('/newProject', {
       method: 'POST',
-      body: projetInputSet,
+      body: userProject,
     });
     const submissionOptions = {
       icon: 'Check_icon.png',
@@ -196,6 +192,8 @@ submitButton.addEventListener('click', (e) => {
       },
     };
     notify('Project has been submitted to Evan Vang!', submissionOptions);
+
+    form.submit();
   } else if (
     sessionStorage.getItem('csrfToken') !==
     userTokenCurrently.getTokenComparison()
