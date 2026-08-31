@@ -1,6 +1,6 @@
 import { sanitize } from './sanitize.js';
 import { generateCSRFToken } from './generateCSRFToken.js';
-import { notify } from './notify.js';
+import { notify, defaultOptions } from './notify.js';
 import { createProject } from './exports/projectFactory.js';
 
 function userTokenInput() {
@@ -189,9 +189,9 @@ submitButton.addEventListener('click', (e) => {
         timestamp: Date.now(),
       },
     };
-    notify('Project has been submitted to Evan Vang!', submissionOptions);
-
-    form.submit();
+    notify('Project has been submitted to Evan Vang!', submissionOptions).then(() => {
+      form.submit();
+    });
   } else if (
     sessionStorage.getItem('csrfToken') !==
     userTokenCurrently.getTokenComparison()

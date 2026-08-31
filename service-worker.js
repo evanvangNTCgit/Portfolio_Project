@@ -1,4 +1,4 @@
-let cacheName = 'CSv2';
+let cacheName = 'CSv3';
 
 // Files to cache.
 const cachedFiles = [
@@ -31,6 +31,7 @@ const cachedFiles = [
   '/Check_icon.png',
   '/exports/FunFactFetch.js',
   '/exports/projectFactory.js',
+  '/exports/projectClass.js',
   '/components/FunFact/Fun-Fact-Component.js',
 ]
 

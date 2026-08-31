@@ -39,5 +39,14 @@
             "HTML",
             "CSS"
         ]
+    },
+    {
+        "id": 6,
+        "title": "Sample Project",
+        "description": "Sample Project",
+        "technologiesUsed": [
+            "HTML",
+            "CSS"
+        ]
     }
 ]
