@@ -2,29 +2,57 @@ import { notify } from './notify.js';
 
 const funFactURL = 'https://uselessfacts.jsph.pl/random.json';
 const funFactH2 = document.getElementById('funFactIndex');
+const fallbackFacts = [
+  'Evan is a fan of the Green Bay Packers.',
+  'Evan enjoys building practical apps and improving his workflow.',
+  'Evan likes learning new tools and turning rough ideas into usable projects.',
+  'Evan likes solving real problems with clean, readable code.',
+];
+
+const getRandomFallbackFact = () => {
+  const index = Math.floor(Math.random() * fallbackFacts.length);
+  return fallbackFacts[index];
+};
 
 const setFunFactText = function (fact) {
   try {
-    funFactH2.textContent = fact;
+    if (!funFactH2) {
+      return;
+    }
+
+    funFactH2.textContent = fact || getRandomFallbackFact();
   } catch (e) {
     console.log('Error occured trying to set fun fact.' + e);
   }
 };
 
+const loadFunFact = async () => {
+  try {
+    const response = await fetch(funFactURL, { cache: 'no-store' });
+
+    if (!response.ok) {
+      throw new Error(`Fun fact API responded with status ${response.status}`);
+    }
+
+    const data = await response.json();
+    const factText = typeof data?.text === 'string' ? data.text : null;
+
+    if (!factText) {
+      throw new Error('Fun fact payload did not include text.');
+    }
+
+    setFunFactText(factText);
+  } catch (error) {
+    console.warn('Unable to load fun fact from API:', error);
+    setFunFactText(getRandomFallbackFact());
+  }
+};
+
 if (navigator.onLine) {
-  fetch(funFactURL)
-    .then((response) => response.json())
-    .then((response) => setFunFactText(response.text))
-    .catch(() => {
-      if (funFactH2) {
-        funFactH2.textContent = 'Evan is a fan of the GreenBay Packers';
-      }
-    });
+  loadFunFact();
 } else {
   console.log('User is offline');
-  if (funFactH2) {
-    funFactH2.textContent = 'Evan is a fan of the GreenBay Packers';
-  }
+  setFunFactText(getRandomFallbackFact());
 }
 
 const registerServiceWorker = async () => {

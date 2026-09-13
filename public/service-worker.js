@@ -1,4 +1,4 @@
-const cacheName = 'EvanPortfolio-v2';
+const cacheName = 'EvanPortfolio-v3';
 
 const cachedFiles = [
   '/',
