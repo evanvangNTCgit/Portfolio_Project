@@ -9,12 +9,18 @@ const portNumber = process.env.PORT || 3000;
 
 // I need my projects
 const projects = require('./projects.json');
+
 // Found a way to limit client requests.
 const limit = rateLimit({
   windowMs: 600000, // 10 minutes in milliseconds.
   max: 1000,
   message: 'Too many request',
 });
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+app.locals.siteName = 'Evan Vang Portfolio';
+
 app.use(limit);
 
 // This allows me to parse JSON
@@ -23,26 +29,59 @@ app.use(express.json());
 // Allows me to work with text files
 app.use(express.text());
 
-/**
- * Express will also autoatically look for an index.html file
- * And use middle ware to automatically overwrite my app.get('/')
- */
-// Giving server access to static zoo files.
-app.use(express.static(path.join(__dirname)));
+app.get('/', (req, res, next) => {
+  try {
+    return res.render('layout/index', {
+      pageTitle: 'Home',
+      template: 'home',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/contact', (req, res, next) => {
+  try {
+    return res.render('layout/index', {
+      pageTitle: 'Contact',
+      template: 'contact',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/add-project', (req, res, next) => {
+  try {
+    return res.render('layout/index', {
+      pageTitle: 'Add Project',
+      template: 'add-project',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/projects', (req, res, next) => {
+  try {
+    return res.render('layout/index', {
+      pageTitle: 'Projects',
+      template: 'projects',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
 
 // Here you can simply see all the projects
 // Data stored securley in this JSON.
-app.get('/projects', (req, res) => {
+app.get('/api/projects', (req, res) => {
   try {
-    // Okay its now a promise instead of an immediate file write. So I have to await it lets make a function for that here.
-    // So if we have to await it we need an asynchronous function to await my JSON.
-      const getTheProjectJson = async () => {
-        const data = await fs.readFile('./projects.json');
-
-        // Now we can send the JSON response.
-        res.json(JSON.parse(data));
-      }
-      getTheProjectJson();
+    const getTheProjectJson = async () => {
+      const data = await fs.readFile('./projects.json');
+      res.json(JSON.parse(data));
+    };
+    getTheProjectJson();
   } catch (e) {
     console.log(`User failed to see all projects \n ${e.message}`);
     res.sendStatus(404);
@@ -138,6 +177,9 @@ app.post('/newProject', (req, res, next) => {
     next(e);
   }
 });
+
+// Giving server access to static project files.
+app.use(express.static(path.join(__dirname)));
 
 app.listen(portNumber, () => {
   console.log(`Server is listening at http://localhost:${portNumber}`);

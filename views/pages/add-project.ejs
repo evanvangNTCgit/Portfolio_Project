@@ -1,0 +1,42 @@
+<div class="project-form-container">
+  <h2 id="addProjecth2">Project Form Submission</h2>
+  <form id="projectForm">
+    <div class="inputArea">
+      <label for="projecttitle">Project Title</label>
+      <input type="text" id="projecttitle" name="projecttitle" placeholder="Zoo 1.0A" />
+      <p class="warningP hiddenP" id="badTitleMess">!Title not valid please try again and resubmit!</p>
+    </div>
+
+    <div class="inputArea">
+      <label for="message">Desc: </label>
+      <p>200 character limit</p>
+      <textarea
+        id="message"
+        name="message"
+        placeholder="Your Message"
+        rows="5"
+        cols="50"
+        maxlength="200"
+      ></textarea>
+      <p class="warningP hiddenP" id="badDescMess">!Description not valid please try again and resubmit!</p>
+    </div>
+
+    <div class="inputArea">
+      <label id="technologyTagLabel">Technlogy Tags:</label>
+      <p>Choose tag(s) that fit this project</p>
+      <button class="technologyTag" id="HTML" type="button">HTML</button>
+      <button class="technologyTag" id="CSS" type="button">CSS</button>
+      <button class="technologyTag" id="C#" type="button">C#</button>
+      <button class="technologyTag" id="SQL" type="button">SQL</button>
+      <p class="warningP hiddenP" id="badTTagMess">!TechnologyTags not valid please try again and resubmit!</p>
+    </div>
+
+    <div class="inputArea">
+      <label for="imageFile">Image: </label>
+      <p>ONLY PNG and JPG</p>
+      <input type="file" id="imageFile" name="imageFile" />
+      <p class="warningP hiddenP" id="badImgMess">!Image not valid please try again and resubmit!</p>
+    </div>
+    <button type="submit" id="submit-buttonPA">Submit</button>
+  </form>
+</div>
