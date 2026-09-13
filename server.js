@@ -34,11 +34,6 @@ app.use(express.static(path.join(__dirname)));
 // Data stored securley in this JSON.
 app.get('/projects', (req, res) => {
   try {
-    
-    // let projectsJSON = fs.readFile('./projects.json');
-    // let jsonToShow = JSON.parse(projectsJSON)
-    // res.json(jsonToShow);
-
     // Okay its now a promise instead of an immediate file write. So I have to await it lets make a function for that here.
     // So if we have to await it we need an asynchronous function to await my JSON.
       const getTheProjectJson = async () => {
@@ -106,11 +101,6 @@ app.post('/newProject', (req, res, next) => {
     // It is already validated at the addproject file so we can just push it here.
 
     try {
-      // const stringifiedProjectToAdd = JSON.stringify(projectToAdd);
-      // console.log(
-      //   `Users Project to add \n----------------------------\n${stringifiedProjectToAdd}`
-      // );
-
       projects.push(projectToAdd);
 
       /**

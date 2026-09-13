@@ -13,14 +13,6 @@ let projectSchema = {
   required: ['id', 'title', 'description', 'technologiesUsed'],
   additionalProperties: false,
 };
-let testObj = {
-  id: 6,
-  title: 'Test',
-  description: 'this is a test',
-  technologiesUsed: 'HTML and CSS',
-};
-console.log(tv4.validate(testObj, projectSchema));
-
 // Creating a project class for my portfolio items.
 // I have a private field for the ID.
 const projectClass = class {
@@ -134,29 +126,6 @@ const projectHandling = function () {
 const projectListArray = projectHandling();
 
 document.addEventListener('DOMContentLoaded', async () => {
-  // let project1 = new projectClass(
-  //   1,
-  //   'Zoo 6.5B',
-  //   'A zoo that allows guests to feed and adopt animals. Also utilizes OOP allowing the codebase to easily handle more animals.',
-  //   'C#'
-  // );
-  // let project2 = new projectClass(
-  //   2,
-  //   'Lego Manufacturer Database',
-  //   'A SQL Database that has individual sets, manufacturers, themes, and employees',
-  //   'SQL'
-  // );
-  // let project3 = new projectClass(
-  //   3,
-  //   'Duck',
-  //   'A project that utilizes the strategy design pattern allowing the ability to add many ducks with different behaviors. Like move, quack, and fly.',
-  //   'C#'
-  // );``
-
-  // projectListArray.addProject(project1);
-  // projectListArray.addProject(project2);
-  // projectListArray.addProject(project3);
-
   // TODO
   /**
    * Okay so instead of manually instantiating a new prject object
