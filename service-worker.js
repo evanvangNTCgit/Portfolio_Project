@@ -1,82 +1,54 @@
-let cacheName = 'CSv4';
+const cacheName = 'CSv8';
 
-// Files to cache.
+// Cache the browser-side app shell only. EJS templates are rendered by Express,
+// so they are not served directly by the service worker.
 const cachedFiles = [
   '/',
   '/site.webmanifest',
-  '/index.html',
   '/styles.css',
-  '/addProjectForm.html',
-  '/addProjectForm.js',
-  '/contactForm.html',
-  '/contactForm.js',
-  '/generateCSRFToken.js',
-  '/NewPFP-Photoroom.png',
-  '/projects.json',
-  '/projectsList.html',
-  '/projectsList.js',
-  '/sanitize.js',
   '/script.js',
-  '/server.js',
-  '/tv4.min.js',
-  '/installPrompt.js',
-  '/validationMethods.js',
+  '/sanitize.js',
   '/notify.js',
-  '/apple-touch-icon.png',
-  '/favicon-96x96.png',
-  '/favicon.ico',
-  '/favicon.svg',
-  '/web-app-manifest-192x192.png',
-  '/web-app-manifest-512x512.png',
-  '/Check_icon.png',
+  '/installPrompt.js',
+  '/generateCSRFToken.js',
+  '/validationMethods.js',
+  '/tv4.min.js',
+  '/components/FunFact/Fun-Fact-Component.js',
   '/exports/FunFactFetch.js',
   '/exports/projectFactory.js',
   '/exports/projectClass.js',
-  '/components/FunFact/Fun-Fact-Component.js',
-]
+];
 
-// Justice Code
-// Lets me see the individual files that failed to cache.
-// Function to cache files one by one and log results.
-const cacheFilesIndividually = async (cache, files) => {
-  for (const file of files) {
-    try {
-      await cache.add(file);
-      console.log(`Cached successfully: ${file}`);
-    } catch (error) {
-      console.error(`Failed to cache: ${file}`, error);
-    }
-  }
-};
-
-// Install service worker and cahe files.
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    // Open the cache
-    caches
-      .open(cacheName)
-      .then((cache) => {
-        console.log('Caching Files...');
-        // Now all the files get cached.
-        // return cache.addAll(cachedFiles);
-        cacheFilesIndividually(cache, cachedFiles);
+    caches.open(cacheName)
+      .then(async (cache) => {
+        console.log('Caching app shell...');
+
+        await Promise.all(
+          cachedFiles.map(async (file) => {
+            try {
+              await cache.add(new Request(file, { cache: 'reload' }));
+              console.log(`Cached successfully: ${file}`);
+            } catch (error) {
+              console.warn(`Failed to cache: ${file}`, error);
+            }
+          })
+        );
       })
       .then(() => {
-        // Now force the service worker to activate.
-        console.log('All files should be cached service worker installed');
-        // self.skipWaiting();
+        console.log('Service worker installed');
+        return self.skipWaiting();
       })
       .catch((err) => {
-        console.log('Cache Failed:', err);
+        console.error('Cache failed:', err);
       })
   );
 });
 
 self.addEventListener('activate', (event) => {
-  console.log('Service worker is activated');
+  console.log('Service worker activated');
   event.waitUntil(
-    // Get all the cache keys or cache names
-    // Then delete the old ones.
     caches.keys().then((keyList) => {
       return Promise.all(
         keyList.map((key) => {
@@ -84,25 +56,68 @@ self.addEventListener('activate', (event) => {
             console.log('Deleting old cache:', key);
             return caches.delete(key);
           }
+          return null;
         })
       );
-    })
+    }).then(() => self.clients.claim())
   );
 });
 
-
-// Now to handle for when service worker fetches files.
 self.addEventListener('fetch', (event) => {
-  // console.log('Fetched for', event.request.url);
-  console.log('Fetching', event.request.url);
+  const { request } = event;
+
+  if (request.method !== 'GET') {
+    return;
+  }
+
+  const url = new URL(request.url);
+
+  // Ignore requests to other origins.
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  // Handle browser navigation requests (home, contact, projects, etc.).
+  // Express still renders these EJS pages on the server; the service worker only
+  // provides a cache/network fallback for navigation requests.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(cacheName).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match('/').then((cachedResponse) => {
+            if (cachedResponse) {
+              return cachedResponse;
+            }
+            return Response.error();
+          });
+        })
+    );
+    return;
+  }
+
+  // Cache-first for static assets such as JS, CSS, images, and manifest files.
   event.respondWith(
-    // Match the request to a cached file.
-    caches.match(event.request).then((response) => {
-      // Return for if we have the file/request cached other wise try to go through the network.
-      return response || fetch(event.request)
+    caches.match(request).then((cachedResponse) => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+
+      return fetch(request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(cacheName).then((cache) => cache.put(request, responseClone));
+        }
+        return networkResponse;
+      }).catch(() => {
+        return caches.match('/');
+      });
     })
-      .catch((err) => {
-        console.log('A fetch has failed', err);
-      })
   );
 });

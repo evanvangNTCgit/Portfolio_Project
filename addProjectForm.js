@@ -44,13 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
   console.table(sessionStorage);
 });
 
-// Data model for project input
-// let projectInput = {
-//   title: '',
-//   desc: '',
-//   tTags: [],
-// };
-
 // Elements
 const titleInput = document.getElementById('projecttitle');
 const descriptionInput = document.getElementById('message');
@@ -147,7 +140,7 @@ submitButton.addEventListener('click', (e) => {
     document.getElementById('badDescMess')?.classList.remove('hiddenP');
     validInput = false;
   } else {
-    descriptionInput.value = sanitize(titleInput.value);
+    descriptionInput.value = sanitize(descriptionInput.value);
     document.getElementById('badDescMess')?.classList.add('hiddenP');
   }
 
@@ -178,20 +171,41 @@ submitButton.addEventListener('click', (e) => {
     validInput
   ) {
 
-    let userProject = JSON.stringify(createProject(titleInput.value, descriptionInput.value, selectedTags));
-    fetch('/newProject', {
+    const userProject = JSON.stringify(
+      createProject(titleInput.value, descriptionInput.value, selectedTags)
+    );
+
+    fetch('/api/newProject', {
       method: 'POST',
-      body: userProject,
-    });
-    const submissionOptions = {
-      icon: 'Check_icon.png',
-      data: {
-        timestamp: Date.now(),
+      headers: {
+        'Content-Type': 'application/json',
       },
-    };
-    notify('Project has been submitted to Evan Vang!', submissionOptions).then(() => {
-      form.submit();
-    });
+      body: userProject,
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(errorText || 'Failed to save project');
+        }
+        return response.json();
+      })
+      .then((savedProject) => {
+        console.log('Project saved:', savedProject);
+        const submissionOptions = {
+          icon: 'Check_icon.png',
+          data: {
+            timestamp: Date.now(),
+          },
+        };
+        return notify('Project has been submitted to Evan Vang!', submissionOptions);
+      })
+      .then(() => {
+        form.submit();
+      })
+      .catch((error) => {
+        console.error('Failed to submit project:', error);
+        window.alert('Project could not be submitted. Please try again.');
+      });
   } else if (
     sessionStorage.getItem('csrfToken') !==
     userTokenCurrently.getTokenComparison()

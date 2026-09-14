@@ -32,6 +32,10 @@ module.exports = (params) => {
     try {
       const projectInput = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
       const newProject = await _projectService.addProject(projectInput);
+
+      console.log(`Successfully added new project ${newProject.id}, ${newProject.title}`);
+      
+
       return res.status(201).json(newProject);
     } catch (err) {
       return next(err);
