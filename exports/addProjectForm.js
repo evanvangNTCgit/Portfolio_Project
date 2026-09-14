@@ -1,7 +1,7 @@
 import { sanitize } from './sanitize.js';
 import { generateCSRFToken } from './generateCSRFToken.js';
 import { notify, defaultOptions } from './notify.js';
-import { createProject } from './exports/projectFactory.js';
+import { createProject } from './projectFactory.js';
 
 function userTokenInput() {
   // Store the current token value for comparison.
@@ -192,7 +192,7 @@ submitButton.addEventListener('click', (e) => {
       .then((savedProject) => {
         console.log('Project saved:', savedProject);
         const submissionOptions = {
-          icon: 'Check_icon.png',
+          icon: '/icons/Check_icon.png',
           data: {
             timestamp: Date.now(),
           },

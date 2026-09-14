@@ -21,8 +21,8 @@ export async function notify(title, options) {
  * Provides icon and timestamp.
  */
 export const defaultOptions = {
-  icon: 'favicon-96x96.png',
-  data :{
+  icon: '/icons/favicon-96x96.png',
+  data: {
     timestamp: Date.now(),
   }
-}
+};

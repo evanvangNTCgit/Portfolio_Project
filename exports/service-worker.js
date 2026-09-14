@@ -4,19 +4,23 @@ const cacheName = 'CSv8';
 // so they are not served directly by the service worker.
 const cachedFiles = [
   '/',
-  '/site.webmanifest',
-  '/styles.css',
-  '/script.js',
-  '/sanitize.js',
-  '/notify.js',
-  '/installPrompt.js',
-  '/generateCSRFToken.js',
-  '/validationMethods.js',
-  '/tv4.min.js',
+  '/icons/site.webmanifest',
+  '/styles/styles.css',
+  '/exports/script.js',
+  '/exports/sanitize.js',
+  '/exports/notify.js',
+  '/exports/installPrompt.js',
+  '/exports/generateCSRFToken.js',
+  '/exports/validationMethods.js',
+  '/exports/tv4.min.js',
   '/components/FunFact/Fun-Fact-Component.js',
   '/exports/FunFactFetch.js',
   '/exports/projectFactory.js',
   '/exports/projectClass.js',
+  '/icons/favicon-96x96.png',
+  '/icons/apple-touch-icon.png',
+  '/icons/web-app-manifest-192x192.png',
+  '/icons/web-app-manifest-512x512.png',
 ];
 
 self.addEventListener('install', (event) => {

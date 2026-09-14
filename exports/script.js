@@ -1,5 +1,5 @@
 // Web Components
-import { FunFactComponent } from "./components/FunFact/Fun-Fact-Component.js";
+import { FunFactComponent } from "../components/FunFact/Fun-Fact-Component.js";
 customElements.define('fun-fact', FunFactComponent);
 
 // Service Worker Registration
@@ -8,7 +8,7 @@ const registerServiceWorker = async () => {
     // Check if service workers are supported
     if ('serviceWorker' in navigator) {
       const registration = await navigator.serviceWorker.register(
-        '/service-worker.js'
+        '/exports/service-worker.js'
       );
       console.log('Service Worker registered:', registration);
     }

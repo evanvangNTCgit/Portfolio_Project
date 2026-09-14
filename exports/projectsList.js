@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async () => {
    * We can just fetch from my JSON file.
    * Now the json file is an array of projects so we can loop through them all and add them to my projects list.
    */
-  const theProjectJSON_Objects = await fetch('./projects.json').then((body) => {
+  const theProjectJSON_Objects = await fetch('/projects.json').then((body) => {
     return body.json();
   });
   console.log(theProjectJSON_Objects.length);
