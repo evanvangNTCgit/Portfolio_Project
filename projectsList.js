@@ -292,7 +292,7 @@ function filterProject() {
         // Go through each of the projects and see if the title matches what the user put in... If if did push it to my array. else remove it form the website projects container.
         // Using Array destructuring to get the title of a project
         const { title } = p;
-        if (title === projectTitleCheck) {
+        if (title.includes(projectTitleCheck)) {
           projectTitlesThatMatch.push(p);
         } else {
           const projectToRemove = title;
@@ -311,10 +311,10 @@ function filterProject() {
           `Sorry none of my project titles match: (${projectTitleCheck}) please view my project list again.`
         );
       }
-    } catch {
+    } catch (e) {
       // Catch just incase the projects array did not get initizliaed or maybe a removal happened somewhere that made the index 0.
       console.log(
-        'Sorry an error occured trying to filter out projects. \nThe projects array likely failed to initialize or empty.'
+        'Sorry an error occured trying to filter out projects.\n',e
       );
     }
   } catch (e) {
