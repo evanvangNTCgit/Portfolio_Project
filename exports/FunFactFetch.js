@@ -8,6 +8,12 @@ const funFactURL = 'https://uselessfacts.jsph.pl/random.json';
 export const getAFunFact = async () => {
     if (navigator.onLine) {
         const reponse = await fetch(funFactURL);
+
+        if(reponse.status === 500){
+            // Fun fact is down provide a hard coded fact.
+            return 'Evan is a fan of the Milwaukee Bucks!';
+        }
+
         const parsed = await reponse.json();
         return parsed.text;
     } else {

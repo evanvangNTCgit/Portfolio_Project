@@ -3,9 +3,19 @@ const rateLimit = require('express-rate-limit');
 const express = require('express');
 const app = express();
 const portNumber = process.env.PORT || 3000;
+const createError = require("http-errors");
+const bodyParser = require("body-parser");
+const cookieSession = require("cookie-session");
 
+// services
 const ProjectService = require('./services/projectService');
+
+// Routes for backend.
 const routes = require('./routes/server');
+
+// For parsing HTML Form Posts...
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.json());
 
 const _projectService = new ProjectService();
 
@@ -17,7 +27,16 @@ const limit = rateLimit({
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.use(express.static(path.join(__dirname)));
 app.locals.siteName = 'Evan Vang Portfolio';
+
+// For application to use cookies:
+app.use(
+  cookieSession({
+    name: "session",
+    keys: ["Ghdur687399s7w", "hhjjdf89s866799"],
+  }),
+);
 
 app.use(limit);
 app.use(express.json());
@@ -25,7 +44,20 @@ app.use(express.text());
 
 app.use('/', routes({ _projectService }));
 
-app.use(express.static(path.join(__dirname)));
+// If user goes to an area without a provided route.
+app.use((req, res, next) => {
+  return next(createError(404, "File not found"));
+});
+
+// If an error occurs let us take the client to an error page.
+app.use((err, req, res, next) => {
+  res.locals.message = err.message;
+  console.error(err);
+  const status = err.status || 500;
+  res.locals.status = status;
+  res.status(status);
+  res.render("error");
+});
 
 app.listen(portNumber, () => {
   console.log(`Server is listening at http://localhost:${portNumber}`);
