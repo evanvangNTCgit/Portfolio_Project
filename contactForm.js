@@ -60,96 +60,82 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Sprint B1: Logging to console if these elements cannot be found.
 const phoneNumberBox = document.getElementById('phoneNumber');
-if (!phoneNumberBox) {
-  console.log('Could not find phone number input box');
+if (phoneNumberBox) {
+  phoneNumberBox.addEventListener('input', () => {
+    if (!validatePhoneNumber(phoneNumberBox.value)) {
+      phoneNumberBox.style.backgroundColor = 'red';
+    } else {
+      phoneNumberBox.style.backgroundColor = 'aquamarine';
+    }
+  });
 }
-// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
-phoneNumberBox.addEventListener('input', () => {
-  if (!validatePhoneNumber(phoneNumberBox.value)) {
-    phoneNumberBox.style.backgroundColor = 'red';
-  } else {
-    phoneNumberBox.style.backgroundColor = 'aquamarine';
-  }
-});
 
 const emailBox = document.getElementById('email');
-if (!emailBox) {
-  console.log('Could not find email input box');
+if (emailBox) {
+  emailBox.addEventListener('input', () => {
+    if (!validateEmail(emailBox.value)) {
+      emailBox.style.backgroundColor = 'red';
+    } else {
+      emailBox.style.backgroundColor = 'aquamarine';
+    }
+  });
 }
-// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
-emailBox.addEventListener('input', () => {
-  if (!validateEmail(emailBox.value)) {
-    emailBox.style.backgroundColor = 'red';
-  } else {
-    emailBox.style.backgroundColor = 'aquamarine';
-  }
-});
 
 const nameBox = document.getElementById('name');
-if (!nameBox) {
-  console.log('Could not find name input box');
-}
 const messageBox = document.getElementById('message');
-// This is an event listener that will properly apply some styling to warn the user before submission when they input a value here
-nameBox.addEventListener('input', () => {
-  if (!validateName(nameBox.value)) {
-    nameBox.style.backgroundColor = 'red';
-  } else {
-    nameBox.style.backgroundColor = 'aquamarine';
-  }
-});
+if (nameBox) {
+  nameBox.addEventListener('input', () => {
+    if (!validateName(nameBox.value)) {
+      nameBox.style.backgroundColor = 'red';
+    } else {
+      nameBox.style.backgroundColor = 'aquamarine';
+    }
+  });
+}
 
 const submitBtn = document.getElementById('submit-button');
-submitBtn.addEventListener('click', (event) => {
-  /**
-   * Part 3 Using better error messages here in the user submission area
-   * Instead of window alerting and automatically stopping submission at one fail
-   * check multiple and let user know of all invalid input(s)
-   */
-  try {
-    let isValid = true;
+if (submitBtn && emailBox && phoneNumberBox && nameBox && messageBox) {
+  submitBtn.addEventListener('click', (event) => {
+    try {
+      let isValid = true;
 
-    event.preventDefault();
-    // Sanitizing User input.
-    // Let user know if email is not valid.
-    if (!validateEmail(emailBox.value)) {
-      isValid = false;
-      document.getElementById('badEmailMess').classList.remove('hiddenP');
-    } else {
-      document.getElementById('badEmailMess').classList.add('hiddenP');
-      emailBox.value = sanitize(emailBox.value);
-    }
-    // Let user know if phonenumber is not valid.
-    if (!validatePhoneNumber(phoneNumberBox.value)) {
-      isValid = false;
-      document.getElementById('badPhoneMess').classList.remove('hiddenP');
-    } else {
-      document.getElementById('badPhoneMess').classList.add('hiddenP');
-      phoneNumberBox.value = sanitize(phoneNumberBox.value);
-    }
-    // Let user know name is not valid.
-    if (!validateName(nameBox.value)) {
-      isValid = false;
-      document.getElementById('badNameMess').classList.remove('hiddenP');
-    } else {
-      document.getElementById('badNameMess').classList.add('hiddenP');
-      nameBox.value = sanitize(nameBox.value);
-    }
-    if (messageBox.value) {
-      console.log('Sanitized messagebox');
-      messageBox.value = sanitize(messageBox.value);
-    }
+      event.preventDefault();
 
-    const form = document.getElementById('contactForm');
-    if (!form) {
-      throw new Error('Could not find the form element for submission');
-    } else {
-      // Now the generateCSRF Token method requires a date that will check if its been five minutes past.
-      // Generating a token when user submits
-      // As well as checking for a user cool down of five minutes
+      if (!validateEmail(emailBox.value)) {
+        isValid = false;
+        document.getElementById('badEmailMess')?.classList.remove('hiddenP');
+      } else {
+        document.getElementById('badEmailMess')?.classList.add('hiddenP');
+        emailBox.value = sanitize(emailBox.value);
+      }
+
+      if (!validatePhoneNumber(phoneNumberBox.value)) {
+        isValid = false;
+        document.getElementById('badPhoneMess')?.classList.remove('hiddenP');
+      } else {
+        document.getElementById('badPhoneMess')?.classList.add('hiddenP');
+        phoneNumberBox.value = sanitize(phoneNumberBox.value);
+      }
+
+      if (!validateName(nameBox.value)) {
+        isValid = false;
+        document.getElementById('badNameMess')?.classList.remove('hiddenP');
+      } else {
+        document.getElementById('badNameMess')?.classList.add('hiddenP');
+        nameBox.value = sanitize(nameBox.value);
+      }
+
+      if (messageBox.value) {
+        messageBox.value = sanitize(messageBox.value);
+      }
+
+      const form = document.getElementById('contactForm');
+      if (!form) {
+        throw new Error('Could not find the form element for submission');
+      }
+
       const token = generateCSRFToken();
       sessionStorage.setItem('csrfToken', token);
-      // Alright lets also set the closure to this token since current user got a new one as well.
       userTokenCurrently.setCurrentToken(sessionStorage.getItem('csrfToken'));
       sessionStorage.setItem('Date of last Token', Date.now());
 
@@ -160,12 +146,15 @@ submitBtn.addEventListener('click', (event) => {
       ) {
         form.submit();
         console.table(sessionStorage);
-      } else if (!sessionStorage.getItem('csrfToken') ===
-          userTokenCurrently.getTokenComparison()) {
+      } else if (
+        !sessionStorage.getItem('csrfToken') ===
+          userTokenCurrently.getTokenComparison()
+      ) {
         window.alert('LOG BACK ON TO YOUR ACCOUNT.');
       }
+    } catch (e) {
+      console.log(`Error happend trying to submit form: ${e.message}`);
     }
-  } catch (e) {
-    console.log(`Error happend trying to submit form: ${e.message}`);
-  }
-});
+  });
+}
+

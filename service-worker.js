@@ -1,4 +1,4 @@
-let cacheName = 'CSv3';
+let cacheName = 'CSv4';
 
 // Files to cache.
 const cachedFiles = [
