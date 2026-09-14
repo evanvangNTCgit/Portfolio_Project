@@ -1,6 +1,7 @@
 const express = require('express');
 
 const projectRoute = require('./projects');
+const contactRoute = require('./contact');
 
 const router = express.Router();
 
@@ -12,17 +13,6 @@ module.exports = (params) => {
       return res.render('layout/index', {
         pageTitle: 'Home',
         template: 'home',
-      });
-    } catch (err) {
-      return next(err);
-    }
-  });
-
-  router.get('/contact', async (req, res, next) => {
-    try {
-      return res.render('layout/index', {
-        pageTitle: 'Contact',
-        template: 'contact',
       });
     } catch (err) {
       return next(err);
@@ -52,6 +42,7 @@ module.exports = (params) => {
   });
 
   router.use('/api', projectRoute({ _projectService }));
+  router.use('/contact', contactRoute(params));
 
   return router;
 };

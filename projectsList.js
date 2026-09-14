@@ -1,41 +1,6 @@
 import { sanitize } from './sanitize.js';
 
-let projectSchema = {
-  title: 'Project',
-  description: 'A schema for Evans project JSON object to follow.',
-  type: 'object',
-  properties: {
-    id: { type: 'number' },
-    title: { type: 'string' },
-    description: { type: 'string' },
-    technologiesUsed: { type: 'array' },
-  },
-  required: ['id', 'title', 'description', 'technologiesUsed'],
-  additionalProperties: false,
-};
-// Creating a project class for my portfolio items.
-// I have a private field for the ID.
-const projectClass = class {
-  #id;
-  constructor(id, title, description, technologiesUsed) {
-    this.#id = id;
-    this.title = title;
-    this.description = description;
-    this.technologiesUsed = technologiesUsed;
-  }
-
-  get getProjectID() {
-    return this.#id;
-  }
-  toJSON() {
-    return {
-      id: this.getProjectID,
-      title: this.title,
-      description: this.description,
-      technologiesUsed: this.technologiesUsed,
-    };
-  }
-};
+import { projectSchema, projectClass } from './projectClass.js';
 
 // Now I will use closure here to make sure that a private field of projects is stored.
 // This should ensure that I can see when debugging later where code is pushing projects into an array
@@ -214,7 +179,7 @@ function populateProjectList() {
       projectListArray.addProject(project3);
     }
 
-    let iterateThisArray = projectListArray.getArray();
+    const iterateThisArray = projectListArray.getArray();
 
     iterateThisArray.forEach((p) => {
       let div = document.createElement('div');
@@ -224,8 +189,6 @@ function populateProjectList() {
       const { title, description } = p;
 
       try {
-        // const {firstName, lastName, age, job="unemployed"} = person2;
-
         div.append(para);
         // This class name is needed incase I need to access it later for a style or maybe a removal.
         div.className = 'projectListItem';
