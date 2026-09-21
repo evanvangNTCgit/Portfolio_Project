@@ -1,4 +1,4 @@
-import { Project } from "./projectClass.js"
+import { projectClass } from "./projectClass.js"
 
 /**
  * A factory function for making a project
@@ -14,5 +14,5 @@ export const createProject = (title, desc, technologiesUsed) => {
         return;
     }
 
-    return new Project(title, desc, technologiesUsed);
+    return new projectClass(title, desc, technologiesUsed);
 }

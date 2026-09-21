@@ -1,20 +1,14 @@
 // Creating a project class for my portfolio items.
 // I have a private field for the ID.
 export const projectClass = class {
-  #id;
-  constructor(id, title, description, technologiesUsed) {
-    this.#id = id;
+  constructor(title, description, technologiesUsed) {
     this.title = title;
     this.description = description;
     this.technologiesUsed = technologiesUsed;
   }
 
-  get getProjectID() {
-    return this.#id;
-  }
   toJSON() {
     return {
-      id: this.getProjectID,
       title: this.title,
       description: this.description,
       technologiesUsed: this.technologiesUsed,

@@ -33,6 +33,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('views', path.join(__dirname, '/views'));
 app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, '/exports')));
 app.locals.siteName = 'Evan Vang Portfolio';
 
 // For application to use cookies:

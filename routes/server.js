@@ -1,48 +1,58 @@
-const express = require('express');
+const express = require("express");
 
-const projectRoute = require('./projects');
-const contactRoute = require('./contact');
+const projectRoute = require("./projects");
+const contactRoute = require("./contact");
 
 const router = express.Router();
 
 module.exports = (params) => {
   const { _projectService } = params;
 
-  router.get('/', async (req, res, next) => {
+  router.get("/", async (req, res, next) => {
     try {
-      return res.render('layout/index', {
-        pageTitle: 'Home',
-        template: 'home',
+      return res.render("layout/index", {
+        pageTitle: "Home",
+        template: "home",
       });
     } catch (err) {
       return next(err);
     }
   });
 
-  router.get('/add-project', async (req, res, next) => {
+  router.get("/add-project", async (req, res, next) => {
     try {
-      return res.render('layout/index', {
-        pageTitle: 'Add Project',
-        template: 'add-project',
+      return res.render("layout/index", {
+        pageTitle: "Add Project",
+        template: "add-project",
       });
     } catch (err) {
       return next(err);
     }
   });
 
-  router.get('/projects', async (req, res, next) => {
+  router.get("/projects", async (req, res, next) => {
     try {
-      return res.render('layout/index', {
-        pageTitle: 'Projects',
-        template: 'projects',
+      // If there are any errors return that otherwise false...
+      const errors = req.session.projects ? req.session.projects.errors : false;
+
+      // If there are any success message return that otherwise false...
+      const message = req.session.projects
+        ? req.session.projects.message
+        : false;
+
+      return res.render("layout/index", {
+        pageTitle: "Projects",
+        template: "projects",
+        message,
+        errors,
       });
     } catch (err) {
       return next(err);
     }
   });
 
-  router.use('/api', projectRoute({ _projectService }));
-  router.use('/contact', contactRoute(params));
+  router.use("/api", projectRoute({ _projectService }));
+  router.use("/contact", contactRoute(params));
 
   return router;
 };
