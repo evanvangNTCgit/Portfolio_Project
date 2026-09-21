@@ -64,6 +64,11 @@ button:hover {
   padding: 10px;
 }
 
+/* Selfie */
+#profilePicture{
+  height: 50vh;
+}
+
 /* CONTACT FORM AREA */
 
 .contact-form-container {
@@ -164,4 +169,47 @@ button:hover {
   margin: 0 10px 0 10px;
   background-color: #0F8B8D;
   color: white;
+}
+
+/* Message and Error form area */
+.messages {
+  margin: 20px auto;
+  max-width: 600px;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 8px;
+  background-color: #0F8B8D;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.errors {
+  margin: 20px auto;
+  max-width: 600px;
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 8px;
+  background-color: #E56B6F;
+  color: white;
+  font-size: 18px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.errors > ul {
+  padding-left: 25px;
+}
+
+.errors > ul > li {
+  margin: 5px 0;
+}
+
+.messages::before {
+  content: "✓ ";
+  font-weight: bold;
+}
+
+.errors::before {
+  content: "⚠ ";
+  font-weight: bold;
 }

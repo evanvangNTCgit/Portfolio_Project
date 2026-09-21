@@ -144,8 +144,18 @@ if (submitBtn && emailBox && phoneNumberBox && nameBox && messageBox) {
           userTokenCurrently.getTokenComparison() &&
         isValid
       ) {
-        form.submit();
-        console.table(sessionStorage);
+        // form.submit();
+
+        fetch("/contact", {
+          method: "POST",
+          body: JSON.stringify({
+            name: nameBox.value,
+            email: emailBox.value,
+            phone: phoneNumberBox.value,
+            message: messageBox.value,
+          })
+        })
+
       } else if (
         !sessionStorage.getItem('csrfToken') ===
           userTokenCurrently.getTokenComparison()

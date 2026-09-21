@@ -53,3 +53,5 @@ export const FunFactComponent = class extends HTMLElement {
         }
     }
 }
+
+customElements.define('fun-fact', FunFactComponent);

@@ -9,6 +9,10 @@ const cookieSession = require("cookie-session");
 
 // services
 const ProjectService = require('./services/projectService');
+const ContactService = require('./services/contactService');
+
+const _projectService = new ProjectService();
+const _contactService = new ContactService();
 
 // Routes for backend.
 const routes = require('./routes/server');
@@ -17,7 +21,7 @@ const routes = require('./routes/server');
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
-const _projectService = new ProjectService();
+
 
 const limit = rateLimit({
   windowMs: 600000,
@@ -27,6 +31,7 @@ const limit = rateLimit({
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+app.set('views', path.join(__dirname, '/views'));
 app.use(express.static(path.join(__dirname)));
 app.locals.siteName = 'Evan Vang Portfolio';
 
@@ -42,7 +47,7 @@ app.use(limit);
 app.use(express.json());
 app.use(express.text());
 
-app.use('/', routes({ _projectService }));
+app.use('/', routes({ _projectService, _contactService }));
 
 // If user goes to an area without a provided route.
 app.use((req, res, next) => {

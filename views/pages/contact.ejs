@@ -1,18 +1,36 @@
+<div>
+          <% if(locals.errors) {%>
+          <div class="errors">
+            <ul>
+              <% errors.forEach(function (error) {%>
+              <li><%= error.msg %></li>
+              <%})%>
+            </ul>
+          </div>
+          <%} else if(locals.message) {%>
+          <div class="messages">
+            <%= message %>
+          </div>
+          <%}%>
+</div>
+
+<!-- <message-error></message-error> -->
+
 <div class="contact-form-container">
   <h2>Contact Evan Vang</h2>
   <h4>Location is tracked to filter contact forms by location</h4>
   <h5>Location is not required</h5>
-  <form id="contactForm">
+  <form id="contactForm" method="POST" action="/contact">
     <div class="inputArea">
       <label for="name">Name</label>
       <input type="text" id="name" name="name" placeholder="Joe" />
-      <p class="warningP hiddenP" id="badNameMess">!Name not valid please try again and resubmit!</p>
+      <!-- <p class="warningP hiddenP" id="badNameMess">!Name not valid please try again and resubmit!</p> -->
     </div>
 
     <div class="inputArea">
       <label for="email">Email</label>
       <input type="email" id="email" name="email" placeholder="Joe123@gmail.com" />
-      <p class="warningP hiddenP" id="badEmailMess">!Email not valid please try again and resubmit!</p>
+      <!-- <p class="warningP hiddenP" id="badEmailMess">!Email not valid please try again and resubmit!</p> -->
     </div>
 
     <div class="inputArea">
@@ -24,7 +42,7 @@
         placeholder="715-123-4567"
         required
       />
-      <p class="warningP hiddenP" id="badPhoneMess">!Phone number not valid please try again and resubmit!</p>
+      <!-- <p class="warningP hiddenP" id="badPhoneMess">!Phone number not valid please try again and resubmit!</p> -->
     </div>
 
     <div class="inputArea">
@@ -36,7 +54,8 @@
   </form>
 </div>
 
-<script src="/exports/sanitize.js" type="module"></script>
+<script src="/components/Messages/Message-Error-Component.js" type="module" defer></script>
+<!-- <script src="/exports/sanitize.js" type="module"></script>
 <script src="/exports/generateCSRFToken.js" type="module"></script>
 <script src="/exports/validationMethods.js" type="module"></script>
-<script src="/exports/contactForm.js" type="module" defer></script>
+<script src="/exports/contactForm.js" type="module" defer></script> -->
