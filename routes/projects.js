@@ -26,10 +26,25 @@ const validations = [
 module.exports = (params) => {
   const { _projectService } = params;
 
-  router.get("/projects", async (req, res, next) => {
+  router.get("/", async (req, res, next) => {
     try {
       const projects = await _projectService.getProjects();
-      return res.json(projects);
+
+      // If there are any errors return that otherwise false...
+      const errors = req.session.projects ? req.session.projects.errors : false;
+
+      // If there are any success message return that otherwise false...
+      const message = req.session.projects
+        ? req.session.projects.message
+        : false;
+
+      return res.render("layout/index", {
+        pageTitle: "Projects",
+        template: "projects",
+        projects,
+        message,
+        errors,
+      });
     } catch (err) {
       return next(err);
     }
@@ -62,7 +77,9 @@ module.exports = (params) => {
         const projectInput =
           typeof req.body === "string" ? JSON.parse(req.body) : req.body;
 
-        await _projectService.addProject(projectInput);
+          console.table(projectInput);
+
+       // await _projectService.addProject(projectInput);
 
         return res.status(201).send({ message: "Received Project Form!" });
       }

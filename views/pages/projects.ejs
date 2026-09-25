@@ -4,6 +4,18 @@
   <button id="reloadProjects">Reload</button>
 </div>
 
-<script src="/exports/sanitize.js" type="module"></script>
-<script src="/exports/tv4.min.js"></script>
-<script src="/exports/projectsList.js" type="module" defer></script>
+<div id="projectList" class="projectList">
+<% projects.forEach((project, index) => {
+%>
+<div class="projectListItem" id="<%= project.Title %>">
+  <p>
+  Title: <%= project.Title %> | Desc: <%= project.Description %>
+  </p>
+</div>
+<%
+}) %> 
+</div>
+
+<!-- <script src="/exports/sanitize.js" type="module"></script> -->
+<!-- <script src="/exports/tv4.min.js"></script> -->
+<!-- <script src="/exports/projectsList.js" type="module" defer></script> -->

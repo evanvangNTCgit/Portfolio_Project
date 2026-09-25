@@ -13,8 +13,17 @@ class ProjectService {
   }
 
   async getProjects() {
-    const raw = await fs.readFile(this.filePath, "utf8");
-    return JSON.parse(raw);
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-portfolio");
+      const collection = db.collection("projects");
+      const cursor = collection.find({});
+
+      const raw = await cursor.toArray();
+      return raw;
+    } catch (err) {
+      return err;
+    }
   }
 
   async getProjectById(id) {
@@ -26,20 +35,6 @@ class ProjectService {
 
   async addProject(projectInput) {
     try {
-      // const projects = await this.getProjects();
-
-      // const newProject = {
-      //   id: projects.length ? Math.max(...projects.map((p) => Number(p.id))) + 1 : 1,
-      //   title: projectInput.title,
-      //   description: projectInput.description,
-      //   technologiesUsed: projectInput.technologiesUsed,
-      // };
-
-      // projects.push(newProject);
-      // await fs.writeFile(this.filePath, JSON.stringify(projects, null, 2));
-
-      // return newProject;
-
       await this.MongoClient.connect();
       const db = this.MongoClient.db("my-portfolio");
       const collection = db.collection("projects");

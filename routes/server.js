@@ -30,28 +30,28 @@ module.exports = (params) => {
     }
   });
 
-  router.get("/projects", async (req, res, next) => {
-    try {
-      // If there are any errors return that otherwise false...
-      const errors = req.session.projects ? req.session.projects.errors : false;
+  // router.get("/projects", async (req, res, next) => {
+  //   try {
+  //     // If there are any errors return that otherwise false...
+  //     const errors = req.session.projects ? req.session.projects.errors : false;
 
-      // If there are any success message return that otherwise false...
-      const message = req.session.projects
-        ? req.session.projects.message
-        : false;
+  //     // If there are any success message return that otherwise false...
+  //     const message = req.session.projects
+  //       ? req.session.projects.message
+  //       : false;
 
-      return res.render("layout/index", {
-        pageTitle: "Projects",
-        template: "projects",
-        message,
-        errors,
-      });
-    } catch (err) {
-      return next(err);
-    }
-  });
+  //     return res.render("layout/index", {
+  //       pageTitle: "Projects",
+  //       template: "projects",
+  //       message,
+  //       errors,
+  //     });
+  //   } catch (err) {
+  //     return next(err);
+  //   }
+  // });
 
-  router.use("/api", projectRoute({ _projectService }));
+  router.use("/projects", projectRoute({ _projectService }));
   router.use("/contact", contactRoute(params));
 
   return router;
