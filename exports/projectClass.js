@@ -2,9 +2,9 @@
 // I have a private field for the ID.
 export const projectClass = class {
   constructor(title, description, technologiesUsed) {
-    this.title = title;
-    this.description = description;
-    this.technologiesUsed = technologiesUsed;
+    this.Title = title;
+    this.Description = description;
+    this.Technologies = technologiesUsed;
   }
 
   toJSON() {
