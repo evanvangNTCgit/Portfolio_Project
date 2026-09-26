@@ -14,12 +14,52 @@ class ProjectService {
 
   async getProjects() {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-portfolio");
-      const collection = db.collection("projects");
-      const cursor = collection.find({});
+      // await this.MongoClient.connect();
+      // const db = this.MongoClient.db("my-portfolio");
+      // const collection = db.collection("projects");
+      // const cursor = collection.find({});
 
-      const raw = await cursor.toArray();
+      // const raw = await cursor.toArray();
+      const raw = [
+        {
+          _id: {
+            $oid: "6a0395e956c6d91bc8a67543",
+          },
+          Title: "Angular Zoo",
+          Description:
+            "This is a project made in Open Source Web Development B taught at NTC! It uses Typescript, HTML, CSS, Angular, and a .NET backend.",
+          Technologies: ["HTML", "CSS", "C#"],
+        },
+        {
+          _id: {
+            $oid: "6a03961a56c6d91bc8a67544",
+          },
+          Title: "NTC Tabletop Map",
+          Description:
+            "This is a project made in Software Architecture taught at NTC Wausau. It is an ASP.NET MVC project.",
+          Technologies: ["HTML", "CSS", "C#"],
+        },
+        {
+          _id: {
+            $oid: "6a039f028052c01e89a50d2e",
+          },
+          Title: "Overwatch Tracker",
+          Description:
+            "This is a personal project made by Evan Vang to keep track of your wins in Overwatch",
+          Technologies: ["HTML", "CSS", "SQL"],
+        },
+        {
+          _id: {
+            $oid: "6ab0a05ac42bb63bf79d441a",
+          },
+          Description:
+            "An application designed for Greenheck to process POTF text files",
+          Technologies: ["C#", "SQL"],
+          Title: "Auto AP1",
+        },
+      ];
+
+      
       return raw;
     } catch (err) {
       return err;
