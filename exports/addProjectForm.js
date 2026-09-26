@@ -179,7 +179,9 @@ submitButton.addEventListener("click", async (e) => {
       createProject(titleInput.value, descriptionInput.value, selectedTags),
     );
 
-    fetch("/api/newProject", {
+    console.log(userProject);
+
+    fetch("/projects/newProject", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

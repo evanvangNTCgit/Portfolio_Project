@@ -9,9 +9,9 @@ export const projectClass = class {
 
   toJSON() {
     return {
-      title: this.title,
-      description: this.description,
-      technologiesUsed: this.technologiesUsed,
+      Title: this.Title,
+      Description: this.Description,
+      Technologies: this.Technologies,
     };
   }
 };

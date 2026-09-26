@@ -7,17 +7,17 @@ const { check, validationResult } = require("express-validator");
 
 // Array of validations for Project POSTs.
 const validations = [
-  check("title")
+  check("Title")
     .trim()
     .isLength({ min: 2 })
     .escape()
     .withMessage("Title must be 2 characters long."),
-  check("description")
+  check("Description")
     .trim()
     .isLength({ min: 5 })
     .escape()
     .withMessage("Description must be atleast 5 characters long"),
-  check("technologiesUsed")
+  check("Technologies")
     .isArray()
     .custom((arr) => arr.length > 0)
     .withMessage("Please choose atleast 1 tech tag."),
@@ -68,6 +68,8 @@ module.exports = (params) => {
     try {
       req.session.projects = {};
 
+      console.table(req.body);
+
       const errors = validationResult(req);
 
       if (!errors.isEmpty()) {
@@ -77,9 +79,7 @@ module.exports = (params) => {
         const projectInput =
           typeof req.body === "string" ? JSON.parse(req.body) : req.body;
 
-          console.table(projectInput);
-
-       // await _projectService.addProject(projectInput);
+        await _projectService.addProject(projectInput);
 
         return res.status(201).send({ message: "Received Project Form!" });
       }
