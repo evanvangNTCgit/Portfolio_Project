@@ -1,5 +1,3 @@
-console.log("HI");
-
 // Buttons used on page.
 const reloadButton = document.getElementById("reloadProjects");
 const filterButton = document.getElementById("projectFilterButton");
