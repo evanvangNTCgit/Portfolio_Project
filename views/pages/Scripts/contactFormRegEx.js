@@ -20,7 +20,7 @@ let prevNameInput = nameInput.value;
 let prevPhoneInput = phoneInput.value;
 let prevMessageInput = messageInput.value;
 
-nameInput.addEventListener("input", (event) => {
+nameInput.addEventListener("blur", (event) => {
   if (validateName(nameInput.value) || nameInput.value === "") {
     prevNameInput = nameInput.value;
   } else {
@@ -28,7 +28,7 @@ nameInput.addEventListener("input", (event) => {
   }
 });
 
-phoneInput.addEventListener("input", (event) => {
+phoneInput.addEventListener("blur", (event) => {
   if (!checkLetters(phoneInput.value) || phoneInput.value === "") {
     prevPhoneInput = phoneInput.value;
   } else {
@@ -36,7 +36,7 @@ phoneInput.addEventListener("input", (event) => {
   }
 });
 
-messageInput.addEventListener("input", (event) => {
+messageInput.addEventListener("blur", (event) => {
   if (validateMessage(messageInput.value) || messageInput.value === "") {
     prevMessageInput = messageInput.value;
   } else {
