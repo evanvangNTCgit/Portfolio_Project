@@ -18,6 +18,7 @@ export const getAFunFact = async () => {
     return parsed.text;
   } else {
     console.warn("User is offline, cannot fetch a fun fact.");
+
     return "Evan is a fan of the GreenBay Packers";
   }
 };
