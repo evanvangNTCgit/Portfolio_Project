@@ -1,6 +1,7 @@
 const path = require("node:path");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const TerserPlugin = require("terser-webpack-plugin");
 
 module.exports = {
   entry: {
@@ -30,7 +31,9 @@ module.exports = {
     minimize: true,
     minimizer: [new CssMinimizerPlugin({
       parallel: true, // Recommended to turn on in documentation.
-    })],
+    }),
+    new TerserPlugin()
+  ],
   },
   plugins: [new MiniCssExtractPlugin({
     filename: "[name].dist.css"
