@@ -18,7 +18,7 @@ describe("Fun fact fetch should return a fun fact, regardless of failure.", () =
     expect(typeof funfact).toBe("string");
   });
 
-  fit('Returns a fun fact offline aswell', async() => {
+  it('Returns a fun fact offline aswell', async() => {
         // Arrange
     let funfact;
 
