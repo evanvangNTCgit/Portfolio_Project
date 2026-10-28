@@ -1,1 +1,37 @@
-(()=>{const e=document.getElementById("reloadProjects"),t=document.getElementById("projectFilterButton"),n=document.getElementById("projectFilterInput");t.addEventListener("click",()=>{if(""===n.value)return;const e=n.value,t=document.getElementsByClassName("projectListItem");for(let n=0;n<t.length;n++){const s=t[n];s.id.includes(e)?s.classList.remove("hidden"):s.classList.add("hidden")}}),e.addEventListener("click",()=>{const e=document.getElementsByClassName("projectListItem");for(let t=0;t<e.length;t++)e[t].classList.remove("hidden");n.value=""})})();
+/******/ (() => { // webpackBootstrap
+// Buttons used on page.
+const reloadButton = document.getElementById("reloadProjects");
+const filterButton = document.getElementById("projectFilterButton");
+
+// Input section
+const searchQueryInput = document.getElementById("projectFilterInput");
+
+filterButton.addEventListener("click", () => {
+  if (searchQueryInput.value === "") return;
+
+  const query = searchQueryInput.value;
+
+  // Grab all of the projects.
+  // Than hide the ones whos title does not match query.
+  const projects = document.getElementsByClassName("projectListItem");
+  for (let i = 0; i < projects.length; i++) {
+    const projChecking = projects[i];
+    if (!projChecking.id.includes(query)) {
+      projChecking.classList.add("hidden");
+    } else {
+      projChecking.classList.remove("hidden");
+    }
+  }
+});
+
+reloadButton.addEventListener("click", () => {
+  const projects = document.getElementsByClassName("projectListItem");
+  for (let i = 0; i < projects.length; i++) {
+    projects[i].classList.remove("hidden");
+  }
+
+  searchQueryInput.value = "";
+});
+
+/******/ })()
+;
