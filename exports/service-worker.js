@@ -1,26 +1,20 @@
-const cacheName = 'CSv8';
+const cacheName = 'CSv9';
 
 // Cache the browser-side app shell only. EJS templates are rendered by Express,
 // so they are not served directly by the service worker.
 const cachedFiles = [
   '/',
+  '/views/dist/home.dist.css',
+  '/views/dist/home.bundle.js',
+  '/views/dist/addProj.bundle.js',
+  '/views/dist/contactRegEx.bundle.js',
+  '/views/dist/filterProj.bundle.js',
   '/icons/site.webmanifest',
-  '/styles/styles.css',
-  '/exports/script.js',
-  '/exports/sanitize.js',
-  '/exports/notify.js',
-  '/exports/installPrompt.js',
-  '/exports/generateCSRFToken.js',
-  '/exports/validationMethods.js',
-  '/exports/tv4.min.js',
-  '/components/FunFact/Fun-Fact-Component.js',
-  '/exports/FunFactFetch.js',
-  '/exports/projectFactory.js',
-  '/exports/projectClass.js',
   '/icons/favicon-96x96.png',
   '/icons/apple-touch-icon.png',
   '/icons/web-app-manifest-192x192.png',
   '/icons/web-app-manifest-512x512.png',
+  '/icons/NewPFP-Photoroom.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -67,10 +61,11 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   const { request } = event;
 
-  if (request.method !== 'GET') {
+  // Only handle GET requests.
+  if (request.method !== "GET") {
     return;
   }
 
@@ -81,47 +76,64 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Handle browser navigation requests (home, contact, projects, etc.).
-  // Express still renders these EJS pages on the server; the service worker only
-  // provides a cache/network fallback for navigation requests.
-  if (request.mode === 'navigate') {
+  // Network-first for EJS pages rendered by Express.
+  if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(cacheName).then((cache) => cache.put(request, copy));
+      (async () => {
+        try {
+          const response = await fetch(request);
+
+          if (response.ok) {
+            const cache = await caches.open(cacheName);
+            await cache.put(request, response.clone());
           }
+
           return response;
-        })
-        .catch(() => {
-          return caches.match('/').then((cachedResponse) => {
-            if (cachedResponse) {
-              return cachedResponse;
-            }
-            return Response.error();
-          });
-        })
+        } catch {
+          // First, try the exact page that was requested.
+          const cachedPage = await caches.match(request);
+
+          if (cachedPage) {
+            return cachedPage;
+          }
+
+          // If that page isn't cached, try the homepage.
+          const cachedHome = await caches.match("/");
+
+          if (cachedHome) {
+            return cachedHome;
+          }
+
+          return Response.error();
+        }
+      })()
     );
+
     return;
   }
 
-  // Cache-first for static assets such as JS, CSS, images, and manifest files.
+  // Cache-first for static assets.
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
+    (async () => {
+      const cachedResponse = await caches.match(request);
+
       if (cachedResponse) {
         return cachedResponse;
       }
 
-      return fetch(request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(cacheName).then((cache) => cache.put(request, responseClone));
+      try {
+        const response = await fetch(request);
+
+        if (response.ok) {
+          const cache = await caches.open(cacheName);
+          await cache.put(request, response.clone());
         }
-        return networkResponse;
-      }).catch(() => {
-        return caches.match('/');
-      });
-    })
+
+        return response;
+      } catch {
+        // Don't return HTML for a missing CSS or JS file.
+        return Response.error();
+      }
+    })()
   );
 });
