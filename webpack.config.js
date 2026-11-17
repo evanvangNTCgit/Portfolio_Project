@@ -4,16 +4,17 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 
 module.exports = {
+  mode: "production",
   entry: {
     addProj: [
-      "/exports/sanitize.js",
-      "/exports/generateCSRFToken.js",
-      "/exports/addProjectForm.js",
+      "./exports/sanitize.js",
+      "./exports/generateCSRFToken.js",
+      "./exports/addProjectForm.js",
     ],
     home: [
-      "/components/FunFact/Fun-Fact-Component.js",
-      "/exports/installPrompt.js",
-      "/styles/styles.css"
+      "./components/FunFact/Fun-Fact-Component.js",
+      "./exports/installPrompt.js",
+      "./styles/styles.css"
     ],
     contactRegEx: "./views/pages/Scripts/contactFormRegEx.js",
     filterProj: "./views/pages/Scripts/filterProjects.js",
