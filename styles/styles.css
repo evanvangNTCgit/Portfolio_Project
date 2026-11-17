@@ -41,7 +41,7 @@ button:hover {
   height: 100vh;
 }
 
-.indexContainer{
+.indexContainer {
   justify-self: center;
 }
 
@@ -49,8 +49,8 @@ button:hover {
   justify-self: center;
 }
 
-#installBanner{
-  background-color: #E56B6F;
+#installBanner {
+  background-color: #e56b6f;
   font-size: large;
 }
 
@@ -61,7 +61,7 @@ button:hover {
 }
 
 /* Selfie */
-#profilePicture{
+#profilePicture {
   height: 50vh;
 }
 
@@ -99,17 +99,17 @@ button:hover {
   font-size: 40px;
 }
 
-.warningP{
+.warningP {
   background-color: white;
   color: black;
   padding: 10px;
 }
 
-.hiddenP{
+.hiddenP {
   display: none;
 }
 
-.hidden{
+.hidden {
   display: none;
 }
 
@@ -134,7 +134,7 @@ button:hover {
 }
 
 .technologyTag:hover {
-  background-color: #E56B6F;
+  background-color: #e56b6f;
   cursor: pointer;
 }
 
@@ -146,24 +146,24 @@ button:hover {
 
 #projectList {
   margin: 20px;
-  background-color: #E56B6F;
+  background-color: #e56b6f;
   padding: 15px;
 }
 
-#projectList > *{
+#projectList > * {
   padding: 10px;
 }
 
 #projectList > div {
   margin: 10px;
-  background-color: #0F8B8D;
+  background-color: #0f8b8d;
   color: white;
   padding: 10px;
 }
 
 #projectList > button {
   margin: 0 10px 0 10px;
-  background-color: #0F8B8D;
+  background-color: #0f8b8d;
   color: white;
 }
 
@@ -174,7 +174,7 @@ button:hover {
   width: 100%;
   padding: 15px 20px;
   border-radius: 8px;
-  background-color: #0F8B8D;
+  background-color: #0f8b8d;
   color: white;
   font-size: 18px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -186,7 +186,7 @@ button:hover {
   width: 100%;
   padding: 15px 20px;
   border-radius: 8px;
-  background-color: #E56B6F;
+  background-color: #e56b6f;
   color: white;
   font-size: 18px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -208,4 +208,44 @@ button:hover {
 .errors::before {
   content: "⚠ ";
   font-weight: bold;
+}
+
+/*
+Wordle styling.
+*/
+
+.wordleContainer {
+  justify-self: center;
+}
+
+.wordleContainer > h1 {
+  justify-self: center;
+}
+
+.wordleGuessRow, .keyboardRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.WordleGuessChar {
+  margin-top: 10px;
+  margin-right: 5px;
+  margin-left: 5px;
+  padding: 10px;
+  font-size: 25px;
+  background-color: white;
+}
+
+#keyboard{
+  margin-top: 2vh;
+}
+
+.keyboardChar{
+  background-color: #818384;
+  margin-top: 5px;
+  margin-right: 5px;
+  margin-left: 5px;
+  padding: 10px;
+  font-size: 15px;
 }

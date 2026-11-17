@@ -14,10 +14,11 @@ module.exports = {
     home: [
       "./components/FunFact/Fun-Fact-Component.js",
       "./exports/installPrompt.js",
-      "./styles/styles.css"
+      "./styles/styles.css",
     ],
     contactRegEx: "./views/pages/Scripts/contactFormRegEx.js",
     filterProj: "./views/pages/Scripts/filterProjects.js",
+    wordle: ["./views/pages/Scripts/wordle.js", "./exports/getRandomWordleWord.js"],
   },
   module: {
     rules: [
@@ -30,15 +31,18 @@ module.exports = {
   },
   optimization: {
     minimize: true,
-    minimizer: [new CssMinimizerPlugin({
-      parallel: true, // Recommended to turn on in documentation.
-    }),
-    new TerserPlugin()
-  ],
+    minimizer: [
+      new CssMinimizerPlugin({
+        parallel: true, // Recommended to turn on in documentation.
+      }),
+      new TerserPlugin(),
+    ],
   },
-  plugins: [new MiniCssExtractPlugin({
-    filename: "[name].dist.css"
-  })],
+  plugins: [
+    new MiniCssExtractPlugin({
+      filename: "[name].dist.css",
+    }),
+  ],
   output: {
     path: path.resolve(__dirname, "views", "dist"),
     filename: "[name].bundle.js",

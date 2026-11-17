@@ -2,6 +2,7 @@ const express = require("express");
 
 const projectRoute = require("./projects");
 const contactRoute = require("./contact");
+const wordleRoute = require('./wordle');
 
 const router = express.Router();
 
@@ -53,6 +54,7 @@ module.exports = (params) => {
 
   router.use("/projects", projectRoute({ _projectService }));
   router.use("/contact", contactRoute(params));
+  router.use('/wordle', wordleRoute(params));
 
   return router;
 };
