@@ -222,7 +222,8 @@ Wordle styling.
   justify-self: center;
 }
 
-.wordleGuessRow, .keyboardRow {
+.wordleGuessRow,
+.keyboardRow {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -237,15 +238,31 @@ Wordle styling.
   background-color: white;
 }
 
-#keyboard{
+#keyboard {
   margin-top: 2vh;
 }
 
-.keyboardChar{
+.keyboardChar {
   background-color: #818384;
   margin-top: 5px;
   margin-right: 5px;
   margin-left: 5px;
   padding: 10px;
   font-size: 15px;
+}
+
+.keyboardChar:hover{
+  cursor: pointer;
+
+  box-shadow: 2px 2px;
+  transition: .5s;
+}
+
+#playAgainContainer {
+  margin: 10px;
+  justify-self: center;
+}
+
+#wordlePlayAgain{
+  padding: 20px;
 }
