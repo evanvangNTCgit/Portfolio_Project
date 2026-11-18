@@ -183,6 +183,11 @@ playAgainBtn.addEventListener("click", () => {
   userWon = false;
   userLost = false;
 
+  const keyboardKeys = document.querySelectorAll(".keyboardChar");
+  for (let i = 0; i < keyboardKeys.length; i++) {
+    keyboardKeys[i].style.background = "#818384";
+  }
+
   // Reset play again button.
   const playAgainBtn = document.querySelector("#wordlePlayAgain");
   playAgainBtn.classList.add("hidden");
