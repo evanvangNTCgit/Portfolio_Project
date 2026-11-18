@@ -148,7 +148,7 @@ const keyboardCharacters = document.getElementsByClassName("keyboardChar");
 const setKeyboardColor = (char, color) => {
   // Get the keyboard character and set the color.
   for (let i = 0; i < keyboardCharacters.length; i++) {
-    if (keyboardCharacters[i].textContent === char) {
+    if (keyboardCharacters[i].textContent.toLowerCase() === char) {
       keyboardCharacters[i].style.background = `${color}`;
     }
   }
