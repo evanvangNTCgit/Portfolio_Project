@@ -1,4 +1,5 @@
 const { MongoClient, ObjectId } = require("mongodb");
+const { Buffer } = require("node:buffer");
 require("dotenv").config();
 const fs = require("fs").promises;
 const path = require("path");
@@ -59,7 +60,6 @@ class ProjectService {
       //   },
       // ];
 
-      
       return raw;
     } catch (err) {
       return err;
@@ -79,7 +79,19 @@ class ProjectService {
       const db = this.MongoClient.db("my-portfolio");
       const collection = db.collection("projects");
 
-      collection.insertOne(projectInput);
+      // Comes in as data:image/png;base64,(foo)
+      // Must separate off the first part.
+      // Then make a buffer
+      const base64Image = projectInput.Thumbnail.split(",")[1];
+
+      console.table(projectInput);
+      // https://nodejs.org/api/buffer.html#static-method-bufferfromarray
+      const thumbnailBuffer = Buffer.from(base64Image, "base64");
+      projectInput.Thumbnail = thumbnailBuffer;
+
+      const result = await collection.insertOne(projectInput);
+
+      console.log("insert result:", result);
 
       return {
         success: true,
@@ -88,7 +100,7 @@ class ProjectService {
     } catch (err) {
       return {
         success: false,
-        message: err,
+        message: err.message,
       };
     }
   }

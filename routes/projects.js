@@ -21,6 +21,11 @@ const validations = [
     .isArray()
     .custom((arr) => arr.length > 0)
     .withMessage("Please choose atleast 1 tech tag."),
+  check("Thumbnail")
+    .isString()
+    .bail()
+    .matches(/^data:image\/(?:png|jpeg);base64,/i)
+    .withMessage("Please choose a PNG or JPEG thumbnail."),
 ];
 
 module.exports = (params) => {
@@ -68,22 +73,27 @@ module.exports = (params) => {
     try {
       req.session.projects = {};
 
-      console.table(req.body);
+      const errors = validationResult(req).array();
 
-      const errors = validationResult(req);
-
-      if (!errors.isEmpty()) {
-        // return res.redirect("/projects");
-        return res.status(400).send(errors.array());
+      if (errors.length > 0) {
+        return res.status(400).json(errors);
       } else {
         const projectInput =
           typeof req.body === "string" ? JSON.parse(req.body) : req.body;
 
-        await _projectService.addProject(projectInput);
+        const result = await _projectService.addProject(projectInput);
 
-        return res.status(201).send({ message: "Received Project Form!" });
+        if (!result.success) {
+          console.error("Failed to save project:", result.message);
+          return res
+            .status(500)
+            .json({ message: "Unable to save the project. Please try again." });
+        }
+
+        return res.status(201).json({ message: "Received Project Form!" });
       }
     } catch (err) {
+      console.error(err.message);
       return next(err);
     }
   });

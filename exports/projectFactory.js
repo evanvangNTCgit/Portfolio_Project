@@ -6,7 +6,7 @@ import { projectClass } from "./projectClass.js";
  * @param {*} desc of the project
  * @param {*} technologiesUsed technologies used in the project like, C#
  */
-export const createProject = (title, desc, technologiesUsed) => {
+export const createProject = (title, desc, technologiesUsed, thumbnail) => {
   if (!Array.isArray(technologiesUsed)) {
     console.warn(
       "Attempt to make a project with improper technologies used: ",
@@ -26,6 +26,10 @@ export const createProject = (title, desc, technologiesUsed) => {
         }
     }
   }
+  else if (thumbnail.length < 0){
+    console.warn('User tried to submit a project with out a thumbnail');
+    return;
+  }
 
   if (!title) {
     console.warn("Attmpted to make a project with no title");
@@ -37,5 +41,5 @@ export const createProject = (title, desc, technologiesUsed) => {
     return;
   }
 
-  return new projectClass(title, desc, technologiesUsed);
+  return new projectClass(title, desc, technologiesUsed, thumbnail);
 };

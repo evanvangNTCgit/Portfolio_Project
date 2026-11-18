@@ -54,6 +54,24 @@ const titleInput = document.getElementById("projecttitle");
 const descriptionInput = document.getElementById("message");
 const technologyTags = document.querySelectorAll(".technologyTag");
 const imageInput = document.getElementById("imageFile");
+let imageDataUrl = null;
+
+imageInput.addEventListener("change", () => {
+  // Clear warning message on new input
+  const badImgMsg = document.getElementById("badImgMess");
+  if (badImgMsg) badImgMsg.classList.add("hiddenP");
+  imageDataUrl = null;
+
+  const file = imageInput.files[0];
+  if (!file || !checkFileInput(file.name)) return;
+
+  // Read the file
+  const fileReader = new FileReader();
+  fileReader.onload = (event) => {
+    imageDataUrl = event.target.result;
+  };
+  fileReader.readAsDataURL(file);
+});
 const submitButton = document.getElementById("submit-buttonPA");
 const form = document.getElementById("projectForm");
 
@@ -96,13 +114,6 @@ function checkFileInput(input) {
   }
 }
 
-imageInput.addEventListener("input", () => {
-  // Clear warning message on new input
-  const badImgMsg = document.getElementById("badImgMess");
-  if (badImgMsg) badImgMsg.classList.add("hiddenP");
-  checkFileInput(imageInput.value);
-});
-
 // Utility: Check cooldown of 5 minutes for token regeneration
 function tokenCoolDownCheck(date) {
   date = parseInt(date, 10);
@@ -124,39 +135,11 @@ submitButton.addEventListener("click", async (e) => {
   // Validate inputs and show/hide error messages
   let validInput = true;
 
-  // // Image validation
-  // if (!checkFileInput(imageInput.value)) {
-  //   document.getElementById('badImgMess')?.classList.remove('hiddenP');
-  //   validInput = false;
-  // } else {
-  //   document.getElementById('badImgMess')?.classList.add('hiddenP');
-  // }
-
-  // // Technology tags validation
-  // if (selectedTags.length === 0) {
-  //   document.getElementById('badTTagMess')?.classList.remove('hiddenP');
-  //   validInput = false;
-  // } else {
-  //   document.getElementById('badTTagMess')?.classList.add('hiddenP');
-  // }
-
-  // // Description validation
-  // if (descriptionInput.value === '') {
-  //   document.getElementById('badDescMess')?.classList.remove('hiddenP');
-  //   validInput = false;
-  // } else {
-  //   descriptionInput.value = sanitize(descriptionInput.value);
-  //   document.getElementById('badDescMess')?.classList.add('hiddenP');
-  // }
-
-  // // Title validation
-  // if (titleInput.value === '') {
-  //   document.getElementById('badTitleMess')?.classList.remove('hiddenP');
-  //   validInput = false;
-  // } else {
-  //   titleInput.value = sanitize(titleInput.value);
-  //   document.getElementById('badTitleMess')?.classList.add('hiddenP');
-  // }
+  if (!imageDataUrl) {
+    validInput = false;
+    const badImgMsg = document.getElementById("badImgMess");
+    if (badImgMsg) badImgMsg.classList.remove("hiddenP");
+  }
 
   // Token cooldown check and possible regeneration
   const lastTokenDate = sessionStorage.getItem("Date of last Token");
@@ -176,10 +159,13 @@ submitButton.addEventListener("click", async (e) => {
     validInput
   ) {
     const userProject = JSON.stringify(
-      createProject(titleInput.value, descriptionInput.value, selectedTags),
+      createProject(
+        titleInput.value,
+        descriptionInput.value,
+        selectedTags,
+        imageDataUrl,
+      ),
     );
-
-    console.log(userProject);
 
     fetch("/projects/newProject", {
       method: "POST",
@@ -190,13 +176,14 @@ submitButton.addEventListener("click", async (e) => {
     })
       .then(async (response) => {
         if (!response.ok) {
-          const errorText = await response.text();
-          const errorArray = JSON.parse(errorText);
-
-          console.table(errorArray);
-          populateErrors(errorArray);
+          const errorData = await response.json().catch(() => null);
+          const errors = Array.isArray(errorData)
+            ? errorData
+            : [{ msg: errorData?.message || "The project could not be submitted." }];
+          populateErrors(errors);
           throw new Error("Validation Fail");
         }
+        return response.json();
       })
       .then((savedProject) => {
         console.log("Project saved:", savedProject);
@@ -216,7 +203,7 @@ submitButton.addEventListener("click", async (e) => {
         clearFormFields();
       })
       .catch(async (error) => {
-        if(error.message === "Validation Fail"){
+        if (error.message === "Validation Fail") {
           return;
         }
 
@@ -236,14 +223,13 @@ function populateErrors(errors) {
   const outerDiv = document.getElementById("errors-message-div");
 
   // Clear out previous messages;
-  while(outerDiv.firstChild){
+  while (outerDiv.firstChild) {
     outerDiv.removeChild(outerDiv.firstChild);
   }
 
-  const errorsDiv = document.createElement('div');
+  const errorsDiv = document.createElement("div");
   outerDiv.append(errorsDiv);
-  errorsDiv.classList.add('errors');
-
+  errorsDiv.classList.add("errors");
 
   if (errors.length > 0) {
     // Create an unordered list to hold the error messages
@@ -260,19 +246,18 @@ function populateErrors(errors) {
 }
 
 // Function to show message when success POST.
-function populateMessages(message){
-
+function populateMessages(message) {
   const outerDiv = document.getElementById("errors-message-div");
   // Clear out previous messages.
-  while(outerDiv.firstChild){
+  while (outerDiv.firstChild) {
     outerDiv.removeChild(outerDiv.firstChild);
   }
 
-  const messageDiv = document.createElement('div');
-  messageDiv.classList.add('messages');
+  const messageDiv = document.createElement("div");
+  messageDiv.classList.add("messages");
   outerDiv.append(messageDiv);
 
-  const messageP = document.createElement('p');
+  const messageP = document.createElement("p");
   messageP.textContent = message;
 
   messageDiv.append(messageP);

@@ -19,7 +19,8 @@ const routes = require('./routes/server');
 
 // For parsing HTML Form Posts...
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.json());
+// Base64 encoding makes a 16 MB image larger in the JSON request body.
+app.use(bodyParser.json({ limit: "22mb" }));
 
 
 
@@ -45,7 +46,6 @@ app.use(
 );
 
 app.use(limit);
-app.use(express.json());
 app.use(express.text());
 
 app.use('/', routes({ _projectService, _contactService }));
@@ -57,6 +57,16 @@ app.use((req, res, next) => {
 
 // If an error occurs let us take the client to an error page.
 app.use((err, req, res, next) => {
+  if (req.path === "/projects/newProject") {
+    const status = err.status || 500;
+    console.error(err);
+    return res.status(status).json({
+      message: status === 413
+        ? "The selected image is too large. Please choose a smaller image."
+        : "Unable to process the project submission.",
+    });
+  }
+
   res.locals.message = err.message;
   console.error(err);
   const status = err.status || 500;
