@@ -1,4 +1,4 @@
-<div id="projectList">
+<div id="projectQuery">
   <input type="text" id="projectFilterInput" placeholder="Duck" />
   <button id="projectFilterButton">Filter</button>
   <button id="reloadProjects">Reload</button>
@@ -7,10 +7,36 @@
 <div id="projectList" class="projectList">
 <% projects.forEach((project, index) => {
 %>
-<div class="projectListItem" id="<%= project.Title %>">
-  <p>
-  Title: <%= project.Title %> | Desc: <%= project.Description %>
+<div class="projectListItem" data-title="<%= project.Title %>" id="<%= project._id %>">
+    <div class="projectListItemContainerData">
+    <% if (project.ThumbnailBase64) { %>
+        <img
+          src="data:image/png;base64,<%= project.ThumbnailBase64 %>"
+          alt="<%= project.Title %> thumbnail"
+          class="project-list-image"
+        />
+    <% } else { %>
+        <img
+          src="/views/pages/documents/default-project-image.avif"
+          alt="Default project thumbnail"
+          class="project-list-image"
+        />
+    <%} %>
+        <p>
+  Title: <%= project.Title %>
   </p>
+  <br>
+        <% if (project.Description.length > 100) { %>
+          <p class="projDescText">
+            Desc: <%= project.Description.substring(0, 97) %>... 
+          </p>
+        <% } else { %>
+          <p class="projDescText">
+            Desc: <%= project.Description %>
+          </p>
+        <% } %>
+    <a class="viewProjBtn" href="/projects/<%=project._id%>">View Project</a>
+    </div>
 </div>
 <%
 }) %> 

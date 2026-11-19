@@ -1,0 +1,50 @@
+
+<section class="project-view">
+  <div id="project-container">
+    <% if (project.ThumbnailBase64) { %>
+      <div id="project-image-container">
+        <img
+          src="data:image/png;base64,<%= project.ThumbnailBase64 %>"
+          alt="<%= project.Title %> thumbnail"
+          class="project-image"
+        />
+      </div>
+    <% } else { %>
+            <div id="project-image-container">
+        <img
+          src="/views/pages/documents/default-project-image.avif"
+          alt="Default project thumbnail"
+          class="project-image"
+        />
+      </div>
+    <%} %>
+
+    <div id="project-content">
+
+      <h1 id="projectTitle">
+        <%= project.Title %>
+      </h1>
+
+      <p id="project-description">
+        <%= project.Description.trim() %>
+      </p>
+
+      <div class="project-technologies">
+        <h2>Technologies Used</h2>
+
+        <div class="technology-list">
+          <% project.Technologies.forEach(technology => { %>
+            <span class="technology">
+              <%= technology %>
+            </span>
+          <% }) %>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  <a href="/projects" class="back-link">
+     Back to Projects
+  </a>
+</section>

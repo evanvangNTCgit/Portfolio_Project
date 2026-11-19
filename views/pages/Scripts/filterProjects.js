@@ -15,7 +15,7 @@ filterButton.addEventListener("click", () => {
   const projects = document.getElementsByClassName("projectListItem");
   for (let i = 0; i < projects.length; i++) {
     const projChecking = projects[i];
-    if (!projChecking.id.includes(query)) {
+    if (!projChecking.dataset.title.includes(query)) {
       projChecking.classList.add("hidden");
     } else {
       projChecking.classList.remove("hidden");

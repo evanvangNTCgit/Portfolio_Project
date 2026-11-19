@@ -55,15 +55,33 @@ module.exports = (params) => {
     }
   });
 
-  router.get("/projects/:id", async (req, res, next) => {
+  router.get("/:id", async (req, res, next) => {
     try {
+      console.log("User trying to find a specific project");
       const project = await _projectService.getProjectById(req.params.id);
 
       if (!project) {
+        console.error("project not found");
         return res.sendStatus(404);
       }
 
-      return res.json(project);
+      // Convert MongoDB Binary/Buffer into Base64.
+      const thumbnail = project.Thumbnail;
+
+      if (thumbnail) {
+        const imageBuffer = Buffer.isBuffer(thumbnail)
+          ? thumbnail
+          : thumbnail.buffer.subarray(0, thumbnail.position);
+
+        project.ThumbnailBase64 = imageBuffer.toString("base64");
+      }
+
+      return res.render("layout/index", {
+        pageTitle: "Projects",
+        template: "project-view",
+        project: project,
+      });
+      // return res.json(project);
     } catch (err) {
       return next(err);
     }

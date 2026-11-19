@@ -60,6 +60,19 @@ class ProjectService {
       //   },
       // ];
 
+      raw.forEach((project) => {
+        const thumbnail = project.Thumbnail;
+        // Convert MongoDB Binary/Buffer into Base64.
+
+        if (thumbnail) {
+          const imageBuffer = Buffer.isBuffer(thumbnail)
+            ? thumbnail
+            : thumbnail.buffer.subarray(0, thumbnail.position);
+
+          project.ThumbnailBase64 = imageBuffer.toString("base64");
+        }
+      });
+
       return raw;
     } catch (err) {
       return err;
@@ -67,10 +80,25 @@ class ProjectService {
   }
 
   async getProjectById(id) {
-    const projects = await this.getProjects();
-    return (
-      projects.find((project) => Number(project.id) === Number(id)) || null
-    );
+    try {
+      await this.MongoClient.connect();
+      const db = this.MongoClient.db("my-portfolio");
+      const collection = db.collection("projects");
+      const filter = { _id: new ObjectId(id) };
+
+      const result = await collection.findOne(filter);
+
+      if (!result) {
+        return null; // Handled in routing.
+      }
+
+      return result;
+    } catch (err) {
+      return {
+        success: false,
+        message: err.message,
+      };
+    }
   }
 
   async addProject(projectInput) {

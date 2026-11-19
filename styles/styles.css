@@ -29,6 +29,34 @@ body {
   padding: 5px;
 }
 
+#navigationBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #505168;
+  padding: 10px;
+  display: flex;
+  list-style: none;
+  z-index: 1;
+}
+
+#navigationBar > a:hover {
+  cursor: pointer;
+}
+
+#navigationBar > li > a {
+  background-color: #f6ae2d;
+  margin: 10px;
+  font-size: 20px;
+  text-decoration: none;
+  padding: 5px;
+}
+
+#mainRoot{
+  margin-top: 50px;
+}
+
 img {
   height: 500px;
 }
@@ -145,13 +173,55 @@ button:hover {
 /* Project List area */
 
 #projectList {
+  display: grid;
+
+  /* Automatically fit as many cards as possible */
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+
+  gap: 20px;
+
   margin: 20px;
   background-color: #e56b6f;
   padding: 15px;
 }
 
-#projectList > * {
-  padding: 10px;
+.projDescText {
+  line-height: 1.2;
+  font-weight: lighter;
+}
+
+#projectFilterInput {
+  padding: 5px;
+}
+
+#projectQuery > button {
+  padding: 5px;
+  margin: 2px 0 2px 0;
+}
+
+.projectListItem {
+  /* Add shadows to create the "card" effect */
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+  border-radius: 5px;
+}
+
+.project-list-image {
+  border-radius: 5px 5px 0 0;
+  height: 150px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.projectListItemContainerData {
+  padding: 2px 16px;
+}
+
+#projectList,
+#projectQuery {
+  margin: 20px;
+  background-color: #e56b6f;
+  padding: 15px;
 }
 
 #projectList > div {
@@ -161,10 +231,14 @@ button:hover {
   padding: 10px;
 }
 
-#projectList > button {
-  margin: 0 10px 0 10px;
-  background-color: #0f8b8d;
+.viewProjBtn {
+  background-color: black;
   color: white;
+  vertical-align: bottom;
+}
+
+.viewProjBtn:hover {
+  cursor: pointer;
 }
 
 /* Message and Error form area */
@@ -251,11 +325,11 @@ Wordle styling.
   font-size: 15px;
 }
 
-.keyboardChar:hover{
+.keyboardChar:hover {
   cursor: pointer;
 
   box-shadow: 2px 2px;
-  transition: .5s;
+  transition: 0.5s;
 }
 
 #playAgainContainer {
@@ -263,6 +337,95 @@ Wordle styling.
   justify-self: center;
 }
 
-#wordlePlayAgain{
+#wordlePlayAgain {
   padding: 20px;
+}
+
+/*
+Project-view styling
+*/
+
+.project-view {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+  color: #f5f5f5;
+}
+
+.back-link {
+  margin-top: 10px;
+  background-color: #e56b6f;
+  display: inline-block;
+  margin-bottom: 25px;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 1rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+#project-container {
+  background: #171b24;
+  border: 1px solid #303744;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#project-image-container {
+  width: 100%;
+  overflow: hidden;
+  background: #10141b;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain; /* So user can see full image.*/
+}
+
+#project-content {
+  padding: 35px;
+}
+
+#projectTitle {
+  font-size: 2.5rem;
+  margin: 0 0 20px;
+}
+
+#project-description {
+  color: #c0c6d0;
+  font-size: 1.1rem;
+}
+
+.project-technologies {
+  margin-top: 35px;
+}
+
+.project-technologies h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.technology {
+  background: #263b42;
+  color: #2ec4b6;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  border: 1px solid #2ec4b6;
+}
+
+.technology:hover {
+  box-shadow: 2px 2px #e56b6f;
 }
