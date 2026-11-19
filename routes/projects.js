@@ -1,4 +1,5 @@
 const express = require("express");
+const { isPaired } = require("../exports/isPaired");
 
 const router = express.Router();
 
@@ -10,13 +11,19 @@ const validations = [
   check("Title")
     .trim()
     .isLength({ min: 2 })
+    .custom(isPaired) // Custom validation
     .escape()
-    .withMessage("Title must be 2 characters long."),
+    .withMessage(
+      "Title must be 2 characters long. And have proper bracketing (a proper closing & opening bracket order)[]{}",
+    ),
   check("Description")
     .trim()
     .isLength({ min: 5 })
+    .custom(isPaired) // Custom validation
     .escape()
-    .withMessage("Description must be atleast 5 characters long"),
+    .withMessage(
+      "Description must be atleast 5 characters long. And have proper bracketing (a proper closing & opening bracket order)[]{}",
+    ),
   check("Technologies")
     .isArray()
     .custom((arr) => arr.length > 0)

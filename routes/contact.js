@@ -1,4 +1,5 @@
 const express = require("express");
+const { isPaired } = require("../exports/isPaired");
 
 const router = express.Router();
 
@@ -24,7 +25,10 @@ const validations = [
   check("message")
     .trim()
     .isLength({ min: 5 })
-    .withMessage("Message must be at least 5 characters long."),
+    .custom(isPaired) // Custom validation
+    .withMessage(
+      "Message must be at least 5 characters long. And have proper bracketing (a proper closing & opening bracket order)[]{}",
+    ),
 ];
 
 module.exports = (params) => {
@@ -67,7 +71,7 @@ module.exports = (params) => {
 
         console.log("Success Post");
 
-        _contactService.sendContactForm({name, email, phoneNumber, message});
+        _contactService.sendContactForm({ name, email, phoneNumber, message });
 
         req.session.contact = {
           message: "Received contact form!",
