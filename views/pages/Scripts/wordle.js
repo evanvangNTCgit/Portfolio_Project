@@ -176,10 +176,8 @@ playAgainBtn.addEventListener("click", () => {
   charsTyped = [];
 
   /// Get a word for the user.
-  WordleObj.randomWord().then((word) => {
-    usersWord = word;
-    console.log("Your word is: ", usersWord);
-  });
+  usersWord = WordleObj.randomWord();
+  console.log("Your word is: ", usersWord);
 
   // Reset user's win/loss status.
   userWon = false;
