@@ -31,3 +31,12 @@ export const checkWord = async (word) => {
   }
   return false;
 };
+
+export const readWordFile = async () => {
+  // Parse the provided .txt file of Wordle words.
+  const response = await fetch("/5WordsVang.txt");
+  const stuff = await response.text();
+  const words = stuff.split(/\r?\n/);
+
+  return words;
+};

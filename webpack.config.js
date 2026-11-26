@@ -18,7 +18,11 @@ module.exports = {
     ],
     contactRegEx: "./views/pages/Scripts/contactFormRegEx.js",
     filterProj: "./views/pages/Scripts/filterProjects.js",
-    wordle: ["./views/pages/Scripts/wordle.js", "./exports/getRandomWordleWord.js"],
+    wordle: [
+      "./views/pages/Scripts/wordle.js",
+      "./exports/getRandomWordleWord.js",
+      "./exports/wordleWordsSingleton.js",
+    ],
   },
   module: {
     rules: [

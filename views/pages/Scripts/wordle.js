@@ -1,4 +1,7 @@
-import { randomWord, checkWord } from "../../../exports/getRandomWordleWord.js";
+import { WordleWords } from "../../../exports/wordleWordsSingleton.js";
+
+// Singleton WordleWords object.
+let WordleObj;
 
 // Keep track of row user is currently on.
 let row = 0;
@@ -23,10 +26,9 @@ for (let i = 0; i < 26; i++) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   /// Get a word for the user.
-  randomWord().then((word) => {
-    usersWord = word;
-    console.log("Your word is: ", usersWord);
-  });
+  WordleObj = await WordleWords.getInstance();
+  usersWord = WordleObj.randomWord();
+  console.log("Your word is: ", usersWord);
 });
 
 document.addEventListener("keydown", (event) => {
@@ -81,7 +83,7 @@ const guessRow = async () => {
   let userGuess = charsTyped.join("");
 
   // Check if users word exists...
-  let wordExists = await checkWord(userGuess);
+  let wordExists = await WordleObj.checkWord(userGuess);
   if (!wordExists) {
     window.alert(`${userGuess} is not a valid word.`);
     return;
@@ -174,7 +176,7 @@ playAgainBtn.addEventListener("click", () => {
   charsTyped = [];
 
   /// Get a word for the user.
-  randomWord().then((word) => {
+  WordleObj.randomWord().then((word) => {
     usersWord = word;
     console.log("Your word is: ", usersWord);
   });
