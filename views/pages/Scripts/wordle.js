@@ -110,12 +110,43 @@ const guessRow = async () => {
 
   // Find characters that could exist elsewhere in the word.
   for (let i = 0; i < cols.length; i++) {
+    const char = cols[i].textContent.toLowerCase();
+    /**
+     * Get the character count
+     * If its more than one, must determine whether to set keyboard color to partially green:
+     * Character should go blue if the word contains more than one of this character,
+     * And its current position is not in the right spot.
+     */
+    if (usersWord.CountChar(char) > 1) {
+      const charsNotInPosition = properCharPositions(
+        char,
+        userGuess,
+        usersWord,
+      );
+      // Char is in the proper place but others are not.
+      if (charInProperSpot(i, userGuess, usersWord) && charsNotInPosition > 0) {
+        // Add one because if only one out of place you get 1/1 = 1
+        const percentageShade = (1 / (charsNotInPosition + 1)) * 100;
+        cols[i].style.background =
+          `linear-gradient(to right, green ${percentageShade}%, #818384 ${percentageShade}%)`;
+        setKeyboardColor(
+          char,
+          `linear-gradient(to right, green ${percentageShade}%, #818384 ${percentageShade}%)`,
+        );
+      }
+      // Char not in proper spot
+      if (!charInProperSpot(i, userGuess, usersWord)) {
+        // Just set to yellow.
+        cols[i].style.background = "yellow";
+        setKeyboardColor(char, `yellow`);
+      }
+      continue;
+    }
+
     // Already correctly positioned.
     if (matchedChars[i]) {
       continue;
     }
-
-    const char = cols[i].textContent.toLowerCase();
 
     // See if character is simply out of place...
     let charOutOfPlace = usersWord.includes(char);
@@ -211,3 +242,83 @@ for (let i = 0; i < keyboardKeys.length; i++) {
     });
   }
 }
+
+/**
+ * Function to check if users guess based on provided char
+ * Is all in the correct positions.
+ * @param {char} char
+ * @param {Array of char OR string} array
+ * @param {string} word
+ * @returns number of char not in correct position.
+ */
+const properCharPositions = (char, array, word) => {
+  if (array.length !== word.length)
+    throw new Error("Improper user guess and/or user word length(s)");
+
+  let count = word.CountChar(char);
+
+  for (let i = 0; i < array.length; i++) {
+    if (array[i] === char && word[i] === char) {
+      count--;
+    }
+  }
+  return count;
+};
+
+/**
+ * Checks if word and array have the same character
+ * @param {Number} index to check at
+ * @param {Array or string} array to check
+ * @param {string} word to compare to
+ * @returns Boolean if the same char.
+ */
+const charInProperSpot = (index, array, word) => {
+  return array[index] === word[index];
+};
+
+/**
+ * Function to check if one char is in the proper spot.
+ * @param {char} char
+ * @param {Array of char OR string} array
+ * @param {string} word
+ * @returns boolean if char is in the correct position.
+ */
+const oneCharInProperPlace = (char, array, word) => {
+  if (array.length !== word.length)
+    throw new Error("Improper user guess and/or user word length(s)");
+
+  for (let i = 0; i < array.length; i++) {
+    if (array[i] === char && word[i] === char) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+// This is a string method extension that returns the count of a char in a string.
+Object.defineProperties(String.prototype, {
+  CountChar: {
+    value: function CountChar(char) {
+      if (typeof char !== "string") {
+        return -1;
+      }
+      if (char.length !== 1) {
+        throw new Error("Please type in a char for CharCount method.");
+      }
+      const thisAsString = String(this);
+      let occurance = 0;
+      // Loop through the string and count up the character count.
+      for (let i = 0; i < thisAsString.length; i++) {
+        if (thisAsString[i] === char) {
+          occurance++;
+        }
+      }
+
+      return occurance;
+    },
+    writable: true,
+    configurable: true,
+    enumerable: false,
+  },
+});
