@@ -1,96 +1,93 @@
+const sqlite = require("node:sqlite");
 const { MongoClient, ObjectId } = require("mongodb");
+const { createProject } = require("../exports/projectFactory");
+const { projectClass } = require("../exports/projectClass");
 const { Buffer } = require("node:buffer");
 require("dotenv").config();
 const fs = require("fs").promises;
+const dbName = process.env.DatabaseName;
 const path = require("path");
 
 const uri = process.env.MongoConnectionString;
 
 class ProjectService {
-  constructor() {
-    this.filePath = path.join(__dirname, "..", "projects.json");
-
-    this.MongoClient = new MongoClient(uri);
-  }
+  constructor() {}
 
   async getProjects() {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-portfolio");
-      const collection = db.collection("projects");
-      const cursor = collection.find({});
+      const database = new sqlite.DatabaseSync(`./${dbName}`);
 
-      const raw = await cursor.toArray();
-      // const raw = [
-      //   {
-      //     _id: {
-      //       $oid: "6a0395e956c6d91bc8a67543",
-      //     },
-      //     Title: "Angular Zoo",
-      //     Description:
-      //       "This is a project made in Open Source Web Development B taught at NTC! It uses Typescript, HTML, CSS, Angular, and a .NET backend.",
-      //     Technologies: ["HTML", "CSS", "C#"],
-      //   },
-      //   {
-      //     _id: {
-      //       $oid: "6a03961a56c6d91bc8a67544",
-      //     },
-      //     Title: "NTC Tabletop Map",
-      //     Description:
-      //       "This is a project made in Software Architecture taught at NTC Wausau. It is an ASP.NET MVC project.",
-      //     Technologies: ["HTML", "CSS", "C#"],
-      //   },
-      //   {
-      //     _id: {
-      //       $oid: "6a039f028052c01e89a50d2e",
-      //     },
-      //     Title: "Overwatch Tracker",
-      //     Description:
-      //       "This is a personal project made by Evan Vang to keep track of your wins in Overwatch",
-      //     Technologies: ["HTML", "CSS", "SQL"],
-      //   },
-      //   {
-      //     _id: {
-      //       $oid: "6ab0a05ac42bb63bf79d441a",
-      //     },
-      //     Description:
-      //       "An application designed for Greenheck to process POTF text files",
-      //     Technologies: ["C#", "SQL"],
-      //     Title: "Auto AP1",
-      //   },
-      // ];
+      const sqlCmd = database.prepare(`SELECT * FROM projects`);
+      const raw = sqlCmd.all();
 
+      // Array of project classes to return.
+      const projectsArray = [];
       raw.forEach((project) => {
+        const tagsArray = [];
+        // Also need to provide a techtag array list
+        // Each techtag has the projects ID attached to it.
+        const sqlCmd = database.prepare(
+          `SELECT * FROM TechTags WHERE project_id = ?`,
+        );
+        const tags = sqlCmd.all(project._id);
+
+        tags.forEach((tag) => {
+          tagsArray.push(tag.Technology);
+        });
+
+        // const thumbnail = project.Thumbnail;
+
+        // // Convert MongoDB Binary/Buffer into Base64.
+        // const projC = createProject(
+        //   project.Title,
+        //   project.Description,
+        //   tagsArray,
+        //   thumbnail,
+        // );
+
+        // if (thumbnail) {
+        //   const imageBuffer = Buffer.isBuffer(thumbnail)
+        //     ? thumbnail
+        //     : thumbnail.buffer.subarray(0, thumbnail.position);
+
+        //   projC.ThumbnailBase64 = imageBuffer.toString("base64");
+        // }
         const thumbnail = project.Thumbnail;
-        // Convert MongoDB Binary/Buffer into Base64.
+
+        let projC = {
+          _id: project._id,
+          Title: project.Title,
+          Description: project.Description,
+          tagsArray,
+          Thumbnail: thumbnail,
+        };
 
         if (thumbnail) {
-          const imageBuffer = Buffer.isBuffer(thumbnail)
-            ? thumbnail
-            : thumbnail.buffer.subarray(0, thumbnail.position);
-
-          project.ThumbnailBase64 = imageBuffer.toString("base64");
+          projC.ThumbnailBase64 = thumbnail;
         }
+
+        projectsArray.push(projC);
       });
 
-      return raw;
+      return projectsArray;
     } catch (err) {
-      return err;
+      console.error(err);
+      throw err;
     }
   }
 
   async getProjectById(id) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-portfolio");
-      const collection = db.collection("projects");
-      const filter = { _id: new ObjectId(id) };
+      const projects = await this.getProjects();
 
-      const result = await collection.findOne(filter);
+      const result = projects.find(proj => proj._id == id);
 
       if (!result) {
         return null; // Handled in routing.
       }
+
+      console.table(result);
+      console.log(Array.isArray(result.tagsArray));
 
       return result;
     } catch (err) {
@@ -103,23 +100,25 @@ class ProjectService {
 
   async addProject(projectInput) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-portfolio");
-      const collection = db.collection("projects");
+      const database = new sqlite.DatabaseSync(`./${dbName}`);
 
       // Comes in as data:image/png;base64,(foo)
       // Must separate off the first part.
-      // Then make a buffer
       const base64Image = projectInput.Thumbnail.split(",")[1];
+      projectInput.Thumbnail = base64Image;
 
-      console.table(projectInput);
-      // https://nodejs.org/api/buffer.html#static-method-bufferfromarray
-      const thumbnailBuffer = Buffer.from(base64Image, "base64");
-      projectInput.Thumbnail = thumbnailBuffer;
+      const id = new ObjectId().toString();
+      const sqlCmd = database.prepare(
+        `INSERT INTO projects VALUES (?, ?, ?, ?)`,
+      );
 
-      const result = await collection.insertOne(projectInput);
+      sqlCmd.run(id, projectInput.Title, projectInput.Description, base64Image);
 
-      console.log("insert result:", result);
+      // And insert the tech tags...
+      projectInput.Technologies.forEach((tech) => {
+        const sqlCmd2 = database.prepare(`INSERT INTO TechTags VALUES (?, ?)`);
+        sqlCmd2.run(id, tech);
+      });
 
       return {
         success: true,

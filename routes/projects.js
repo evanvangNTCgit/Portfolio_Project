@@ -64,6 +64,10 @@ module.exports = (params) => {
 
   router.get("/:id", async (req, res, next) => {
     try {
+      /**
+       * TODO:
+       * Struggles on project-view for one with a thumbnail.
+       */
       console.log("User trying to find a specific project");
       const project = await _projectService.getProjectById(req.params.id);
 
@@ -72,16 +76,16 @@ module.exports = (params) => {
         return res.sendStatus(404);
       }
 
-      // Convert MongoDB Binary/Buffer into Base64.
-      const thumbnail = project.Thumbnail;
+      // // Convert MongoDB Binary/Buffer into Base64.
+      // const thumbnail = project.Thumbnail;
 
-      if (thumbnail) {
-        const imageBuffer = Buffer.isBuffer(thumbnail)
-          ? thumbnail
-          : thumbnail.buffer.subarray(0, thumbnail.position);
+      // if (thumbnail) {
+      //   const imageBuffer = Buffer.isBuffer(thumbnail)
+      //     ? thumbnail
+      //     : thumbnail.buffer.subarray(0, thumbnail.position);
 
-        project.ThumbnailBase64 = imageBuffer.toString("base64");
-      }
+      //   project.ThumbnailBase64 = imageBuffer.toString("base64");
+      // }
 
       return res.render("layout/index", {
         pageTitle: "Projects",

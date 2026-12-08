@@ -1,28 +1,28 @@
+const sqlite = require("node:sqlite");
 const { MongoClient, ObjectId } = require("mongodb");
 require("dotenv").config();
 const uri = process.env.MongoConnectionString;
-
+const dbName = process.env.DatabaseName;
 const Contact = require("./contactClass");
 
 class ContactService {
-  constructor() {
-    this.MongoClient = new MongoClient(uri);
-  }
+  constructor() {}
 
   /**
-   * Sends a contact object to the MongoDB Database.
+   * According to NodeJS documentation should open and close database for each query with its built in SQLite package.
    * @param {*} param0 JSON object with name, email, phone, message in this order to send.
-   * @returns 
+   * @returns
    */
-  async sendContactForm({ name, email, phone, message }) {
+  async sendContactForm({ name, email, phoneNumber, message }) {
     try {
-      await this.MongoClient.connect();
-      const db = this.MongoClient.db("my-portfolio");
-      const collection = db.collection("messages");
+      const database = new sqlite.DatabaseSync(`./${dbName}`);
 
-      const newContact = new Contact(name, email, phone, message);
-
-      await collection.insertOne(newContact);
+      const sqlCmd = database.prepare(
+        `INSERT INTO messages VALUES (?, ?, ?, ?, ?)`,
+      );
+      console.log(name, email, phoneNumber, message);
+      sqlCmd.run(new ObjectId().toString(), name, email, phoneNumber, message);
+      database.close();
       return {
         success: true,
         message: "Contact form submitted successfully",

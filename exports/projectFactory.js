@@ -14,20 +14,19 @@ export const createProject = (title, desc, technologiesUsed, thumbnail) => {
     );
     return;
   } else if (technologiesUsed.length < 1) {
-    console.warn(
-        'Attempted to make a project with no technology tags.'
-    );
+    console.warn("Attempted to make a project with no technology tags.");
     return;
   } else if (technologiesUsed.length > 0) {
-    for(let i = 0; i < technologiesUsed.length; i++){
-        if(typeof technologiesUsed[i] != 'string'){
-            console.error(`Tried to make a project with an invalid technology tag ${technologiesUsed[i]}`)
-            return;
-        }
+    for (let i = 0; i < technologiesUsed.length; i++) {
+      if (typeof technologiesUsed[i] != "string") {
+        console.error(
+          `Tried to make a project with an invalid technology tag ${technologiesUsed[i]}`,
+        );
+        return;
+      }
     }
-  }
-  else if (thumbnail.length < 0){
-    console.warn('User tried to submit a project with out a thumbnail');
+  } else if (thumbnail.length < 0) {
+    console.warn("User tried to submit a project with out a thumbnail");
     return;
   }
 

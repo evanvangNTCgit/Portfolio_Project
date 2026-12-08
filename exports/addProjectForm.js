@@ -2,6 +2,7 @@ import { sanitize } from "./sanitize.js";
 import { generateCSRFToken } from "./generateCSRFToken.js";
 import { notify, defaultOptions } from "./notify.js";
 import { createProject } from "./projectFactory.js";
+import Project from './projectClass.js';
 
 function userTokenInput() {
   // Store the current token value for comparison.
