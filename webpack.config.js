@@ -23,6 +23,7 @@ module.exports = {
       "./exports/getRandomWordleWord.js",
       "./exports/wordleWordsSingleton.js",
     ],
+    bookWorkout: ["./views/pages/Scripts/multiStepWorkoutForm.js"],
   },
   module: {
     rules: [

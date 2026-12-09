@@ -1,0 +1,98 @@
+<form id="regForm" method="post" action="/workout">
+  <h1 id="workoutFormHeader">Book a workout plan with Evan Vang:</h1>
+
+  <!-- One "tab" for each step in the form: -->
+  <div class="tab">
+    Name:
+    <p><input class="multiStepFormInput" placeholder="First name..." oninput="this.className = ''" /></p>
+    <p><input class="multiStepFormInput" placeholder="Last name..." oninput="this.className = ''" /></p>
+  </div>
+
+  <div class="tab">
+    Contact Info:
+    <p><input class="multiStepFormInput" placeholder="E-mail..." oninput="this.className = ''" /></p>
+    <p><input class="multiStepFormInput" placeholder="Phone..." oninput="this.className = ''" /></p>
+  </div>
+
+  <div class="tab" id="muscle_groupsTab">
+    Muscle Groups to Target:
+    <br/>
+    <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="chest" name="muscle_groups" value="Chest"> Chest</label><br>
+    </div>
+        <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="back" name="muscle_groups" value="Back"> Back</label><br>
+    </div>
+        <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="shoulders" name="muscle_groups" value="Shoulders"> Shoulders</label><br>
+    </div>
+        <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="arms" name="muscle_groups" value="Arms"> Arms</label><br>
+    </div>
+        <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="legs" name="muscle_groups" value="Legs"> Legs</label><br>
+    </div>
+        <div class="muscleGroupCheckBox">
+      <label><input type="checkbox" id="core" name="muscle_groups" value="Core"> Core</label><br>
+    </div>
+  </div>
+
+    <div class="tab" id="dateTimeTab">
+    Choose Date and Time:
+    <p>
+        <p class="subtle-text">Date can at earliest be 7 days in advance.</p>
+      <input class="multiStepFormInput" type="date" id="date" name="date" />
+
+      <p class="subtle-text">Please select a time between 9 - 4.</p>
+      <input class="multiStepFormInput" step="900" type="time" id="time" name="time" />
+    </p>
+  </div>
+
+    <div class="tab">
+    Workout Duration:
+    <p>
+      <select id="workoutDuration" name="workoutDuration">
+        <option value="30">30 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="90">1 hour 30 minutes</option>
+        <option value="120">2 hours</option>
+        <option value="150">2 hours 30 minutes</option>
+        <option value="180">3 hours</option>
+      </select>
+    </p>
+  </div>
+
+      <div class="tab" id="workoutPricing">
+    Workout Pricing:
+    <p id="workoutPricePara">
+    </p>
+  </div>
+
+  <!-- <div class="tab">
+    Login Info:
+    <p><input class="multiStepFormInput" placeholder="Username..." oninput="this.className = ''" /></p>
+    <p><input class="multiStepFormInput" placeholder="Password..." oninput="this.className = ''" /></p>
+  </div> -->
+
+  <div style="overflow: auto">
+    <div style="float: right">
+      <button type="button" id="prevBtn" onclick="nextPrev(-1)">
+        Previous
+      </button>
+      <button type="button" id="nextBtn" onclick="nextPrev(1)">Next</button>
+    </div>
+  </div>
+
+  <!-- Circles which indicates the steps of the form: -->
+  <div style="text-align: center; margin-top: 40px">
+    <span class="step"></span>
+    <span class="step"></span>
+    <span class="step"></span>
+    <span class="step"></span>
+    <span class="step"></span>
+    <span class="step"></span>
+  </div>
+</form>
+
+<script src="/views/pages/Scripts/multiStepWorkoutForm.js"></script>
+<!-- <script src="/views/dist/bookWorkout.bundle.js"></script> -->

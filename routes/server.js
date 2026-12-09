@@ -3,6 +3,8 @@ const express = require("express");
 const projectRoute = require("./projects");
 const contactRoute = require("./contact");
 const wordleRoute = require('./wordle');
+const workoutRoute = require('./bookWorkout');
+const bookWorkout = require("./bookWorkout");
 
 const router = express.Router();
 
@@ -30,8 +32,6 @@ module.exports = (params) => {
       return next(err);
     }
   });
-
-  // router.get("/projects", async (req, res, next) => {
   //   try {
   //     // If there are any errors return that otherwise false...
   //     const errors = req.session.projects ? req.session.projects.errors : false;
@@ -55,6 +55,7 @@ module.exports = (params) => {
   router.use("/projects", projectRoute({ _projectService }));
   router.use("/contact", contactRoute(params));
   router.use('/wordle', wordleRoute(params));
+  router.use('/workout', bookWorkout(params));
 
   return router;
 };
