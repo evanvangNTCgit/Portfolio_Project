@@ -149,7 +149,7 @@ const priceWorkout = () => {
 
   const price = workoutPricer(muscleGroups, duration);
 
-  const timerValue =  document.getElementById("time").value;
+  const timerValue = document.getElementById("time").value;
   const workoutPricePara = document.getElementById("workoutPricePara");
   workoutPricePara.textContent = `
   Your total price of the workout would be: $${price},
@@ -190,11 +190,10 @@ const militaryTimeToStandard = (milTime) => {
   let hours = parseInt(parts[0]);
   const minutes = parts[1];
 
+  const ampm = hours < 12 ? "AM" : "PM";
+
   if (hours > 12) {
     hours -= 12;
   }
-
-  const ampm = hours < 12 ? "AM" : "PM";
-
   return `${hours}:${minutes} ${ampm}`;
 };

@@ -10,7 +10,9 @@ const cookieSession = require("cookie-session");
 // services
 const ProjectService = require('./services/projectService');
 const ContactService = require('./services/contactService');
+const WorkoutService = require('./services/workoutService');
 
+const _workoutService = new WorkoutService();
 const _projectService = new ProjectService();
 const _contactService = new ContactService();
 
@@ -48,7 +50,7 @@ app.use(
 app.use(limit);
 app.use(express.text());
 
-app.use('/', routes({ _projectService, _contactService }));
+app.use('/', routes({ _projectService, _contactService, _workoutService }));
 
 // If user goes to an area without a provided route.
 app.use((req, res, next) => {

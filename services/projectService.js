@@ -125,6 +125,7 @@ class ProjectService {
         message: "Project submitted successfully!",
       };
     } catch (err) {
+      console.error(err);
       return {
         success: false,
         message: err.message,
